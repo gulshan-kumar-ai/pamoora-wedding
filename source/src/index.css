@@ -733,6 +733,27 @@ html.lenis body {
   }
 }
 
+/* As the title appears, the gold rules draw outward from the medallion and the sathiyas follow */
+.royal-draw {
+  transform-origin: 100% 50%;
+  animation: royal-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
+}
+@keyframes royal-draw {
+  from {
+    opacity: 0.2;
+    transform: scaleX(0);
+  }
+}
+.royal-pop {
+  animation: royal-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
+}
+@keyframes royal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
 @keyframes royal-gleam {
   from {
     background-position: 160% 0, 0 0;
@@ -1080,6 +1101,57 @@ svg .amb {
   }
   to {
     transform: translate3d(38%, 0, 0);
+  }
+}
+/* Hero medallion: a ring of light swelling outward and fading */
+.amb-aura {
+  animation-name: amb-aura;
+  animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+}
+@keyframes amb-aura {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  12% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+/* Hero medallion: a gleam crossing its face, then a long pause */
+.amb-gleam {
+  animation-name: amb-gleam;
+}
+@keyframes amb-gleam {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  30%,
+  100% {
+    transform: translate3d(180%, 0, 0);
+  }
+}
+/* Hero medallion: gold sparkles, each catching the light for a moment */
+.amb-twinkle {
+  animation-name: amb-twinkle;
+}
+@keyframes amb-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  36% {
+    opacity: 0;
+    transform: scale(0.3) rotate(90deg);
   }
 }
 /* Hero: the light around the title breathing, barely */
