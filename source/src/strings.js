@@ -68,9 +68,11 @@ export const strings = {
     locationsAria: 'Wedding locations', mapOf: 'Map showing {name}',
 
     happeningNow: 'Happening now', nextUp: 'Next up', inNDays: 'in {n} days',
-    baraatRoutesEyebrow: 'The two baraats', baraatRoutesTitle: 'From Kunri to the brides',
-    baraatRoutesIntro: 'One home town, two brides, two baraat journeys: one east to Mithi, one west to Karachi, each on its own auspicious day.',
-    baraatRoutesAlt: 'Map with Kunri at the centre, a dotted route east to Mithi for Grouve & Payal (19 January) and west to Karachi for Gulshan & Prena (31 January).',
+    baraatRoutesTitle: 'The Two Baraats', baraatRoutesSubtitle: 'Two Journeys, One Beginning',
+    baraatRoutesIntro: 'From Kunri, two wedding processions set forth towards Mithi and Karachi, each carrying a beautiful new beginning.',
+    baraatRoutesStart: 'The journey begins',
+    baraatRoutesNote: 'A symbolic illustration of the two journeys, not a map',
+    baraatRoutesAlt: 'Illustrated landscape: from Kunri, the journey begins; one golden route leads to Mithi, the other to Karachi.',
 
     rsvpEyebrow: 'RSVP', rsvpTitle: 'Confirm Your Presence',
     rsvpIntro: 'Kindly grace us with your reply for the double wedding of {c1} and {c2}.',
@@ -180,9 +182,11 @@ export const strings = {
     locationsAria: 'شادی کے مقامات', mapOf: '{name} کا نقشہ',
 
     happeningNow: 'آج کی تقریب', nextUp: 'اگلی تقریب', inNDays: '{n} دن میں',
-    baraatRoutesEyebrow: 'دو باراتیں', baraatRoutesTitle: 'کنری سے دلہنوں کی طرف',
-    baraatRoutesIntro: 'ایک گاؤں، دو دلہنیں، دو باراتیں: ایک مشرق میں مِٹھی کی طرف، دوسری مغرب میں کراچی کی طرف — ہر ایک اپنے مبارک دن پر۔',
-    baraatRoutesAlt: 'نقشہ جس کے بیچ میں کنری ہے اور دو نقطہ دار راستے — ایک مشرق میں مِٹھی کی طرف (Grouve & Payal، 19 جنوری) اور دوسرا مغرب میں کراچی کی طرف (Gulshan & Prena، 31 جنوری)۔',
+    baraatRoutesTitle: 'دو باراتیں', baraatRoutesSubtitle: 'دو سفر، ایک آغاز',
+    baraatRoutesIntro: 'کنری سے دو باراتیں مِٹھی اور کراچی کی طرف روانہ ہوتی ہیں، ہر ایک اپنے ساتھ ایک خوبصورت نئی شروعات لیے ہوئے۔',
+    baraatRoutesStart: 'یہیں سے سفر کا آغاز',
+    baraatRoutesNote: 'دونوں سفروں کی ایک علامتی تصویر، نقشہ نہیں',
+    baraatRoutesAlt: 'ایک مصوّر منظر: کنری سے سفر کا آغاز ہوتا ہے؛ ایک سنہری راستہ مِٹھی کی طرف جاتا ہے، دوسرا کراچی کی طرف۔',
 
     rsvpEyebrow: 'جواب', rsvpTitle: 'اپنی شرکت کی تصدیق کریں',
     rsvpIntro: '{c1} اور {c2} کی دوہری شادی کے لیے براہ کرم اپنے جواب سے نوازیں۔',
@@ -292,9 +296,11 @@ export const strings = {
     locationsAria: 'شاديءَ جا هنڌ', mapOf: '{name} جو نقشو',
 
     happeningNow: 'اڄ جي تقريب', nextUp: 'اڳين تقريب', inNDays: '{n} ڏينهن ۾',
-    baraatRoutesEyebrow: 'ٻه ڄڃون', baraatRoutesTitle: 'ڪنري کان ڪنوارن ڏانهن',
-    baraatRoutesIntro: 'هڪ ڳوٺ، ٻه ڪنوارون، ٻه ڄڃون: هڪ اڀرندي ۾ مِٺي ڏانهن، ٻي اولهه ۾ ڪراچيءَ ڏانهن — هر هڪ پنهنجي سُڀ ڏينهن تي.',
-    baraatRoutesAlt: 'نقشو جنهن جي وچ ۾ ڪنري آهي ۽ ٻه نقطا پيل رستا — هڪ اڀرندي ۾ مِٺي ڏانهن (Grouve & Payal، 19 جنوري) ۽ ٻيو اولهه ۾ ڪراچي ڏانهن (Gulshan & Prena، 31 جنوري).',
+    baraatRoutesTitle: 'ٻه ڄڃون', baraatRoutesSubtitle: 'ٻه سفر، هڪ شروعات',
+    baraatRoutesIntro: 'ڪنري کان ٻه ڄڃون مِٺي ۽ ڪراچيءَ ڏانهن روانيون ٿين ٿيون، هر هڪ پاڻ سان هڪ سهڻي نئين شروعات کڻي.',
+    baraatRoutesStart: 'هتان سفر جي شروعات',
+    baraatRoutesNote: 'ٻنهي سفرن جي هڪ علامتي تصوير، نقشو نه',
+    baraatRoutesAlt: 'هڪ چٽيل منظر: ڪنري کان سفر شروع ٿئي ٿو؛ هڪ سونهري رستو مِٺي ڏانهن وڃي ٿو، ٻيو ڪراچيءَ ڏانهن.',
 
     rsvpEyebrow: 'جواب', rsvpTitle: 'پنهنجي شرڪت جي تصديق ڪريو',
     rsvpIntro: '{c1} ۽ {c2} جي ٻٽي شاديءَ لاءِ مهرباني ڪري پنهنجو جواب ڏيو.',

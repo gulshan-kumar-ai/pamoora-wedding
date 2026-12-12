@@ -1218,6 +1218,419 @@ svg .amb {
   }
 }
 
+/* ── The Two Baraats: the miniature landscape (components/baraat_routes) ──
+   A board in CSS 3D: --pitch tilts it back, the standing pieces turn by the
+   same angle to face the camera. These rules are the finished overview, so the
+   section reads in full without script; as the section scrolls in, useJourney
+   writes each piece's own transform and opacity while its phase plays. */
+.baraat-journey {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 62%, rgba(255, 250, 238, 0.95), rgba(255, 250, 238, 0) 70%),
+    linear-gradient(180deg, #f4e8d0 0%, #f7eedb 45%, #efe1c3 100%);
+}
+.baraat-veil {
+  background: linear-gradient(180deg, rgba(43, 15, 16, 0), rgba(43, 15, 16, 0.34));
+  opacity: 0.6;
+}
+
+.dio-root {
+  --pitch: 55deg;
+  --fit: 1;
+  --ps: 1;
+  --tz: 9px;
+  position: relative;
+  width: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+.dio-fit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--fw);
+  height: var(--fh);
+  transform: translate(-50%, -50%) scale(var(--fit));
+}
+.dio-stage {
+  position: absolute;
+  inset: 0;
+  perspective: var(--persp);
+  perspective-origin: 50% 34%;
+}
+.dio-rig,
+.dio-board,
+.dio-up {
+  transform-style: preserve-3d;
+}
+.dio-rig {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+/* Inside the 3D scene, only the places take the pointer: the rig's and board's own boxes stand in
+   front of the far side of the board and would otherwise catch it */
+.dio-stage,
+.dio-rig,
+.dio-board,
+.dio-board > * {
+  pointer-events: none;
+}
+.dio-board {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--bw);
+  height: var(--bh);
+  margin: calc(var(--bh) / -2 + var(--btop)) 0 0 calc(var(--bw) / -2);
+  transform: rotateX(var(--pitch));
+}
+.dio-ground,
+.dio-routes,
+.dio-terrace {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  overflow: visible;
+}
+.dio-routes {
+  transform: translateZ(1.5px);
+}
+.dio-terrace {
+  transform: translateZ(calc(var(--lvl) * var(--tz)));
+}
+
+/* The board's sandstone body: gold trim on top, a burgundy band with a gold line either side */
+.dio-edge {
+  position: absolute;
+  backface-visibility: hidden;
+  background:
+    linear-gradient(180deg,
+      #c9a24b 0 2px, #e9d4a8 2px 18%, #ddc293 18% 36%,
+      #b89552 36% calc(36% + 1px), #571a1c calc(36% + 1px) 62%, #b89552 62% calc(62% + 1px),
+      #d7b985 calc(62% + 1px) 90%, #b8945f 90% 100%);
+}
+.dio-edge-front {
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: var(--bd);
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+  filter: brightness(0.93);
+}
+.dio-edge-left,
+.dio-edge-right {
+  width: var(--bh);
+  height: var(--bd);
+  transform-origin: 0 0;
+}
+/* the side walls are the front wall's band turned to run along the board's depth */
+.dio-edge-left {
+  left: 0;
+  top: 0;
+  transform: rotateZ(90deg) rotateX(-90deg);
+}
+.dio-edge-right {
+  left: 100%;
+  top: 100%;
+  transform: rotateZ(-90deg) rotateX(-90deg);
+  filter: brightness(0.82);
+}
+/* a soft shadow under the board, thrown towards the lower right */
+.dio-underlay {
+  position: absolute;
+  inset: -5% -4% -9% -2%;
+  transform: translateZ(calc(var(--bd) * -1 - 2px));
+  background: radial-gradient(closest-side, rgba(87, 45, 20, 0.34), rgba(87, 45, 20, 0.14) 70%, rgba(87, 45, 20, 0));
+  pointer-events: none;
+}
+
+/* Standing pieces turn to face the camera: they stand on their foot point (the anchor's 0, 0),
+   lifted onto their terrace */
+.dio-up {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: translateZ(calc(var(--lvl, 0) * var(--tz))) rotateX(calc(var(--pitch) * -1));
+  pointer-events: none;
+}
+.dio-sprite {
+  position: absolute;
+  display: block;
+  overflow: visible;
+  /* the anchors are 0 × 0: the page's svg { max-width: 100% } would fold the drawings to nothing */
+  max-width: none;
+}
+/* A piece's wrappers (grow, Kunri's rise, the processions' entrance and gait) take its drawing's
+   box and turn about its foot point (set inline by Sprite) */
+.dio-piece {
+  position: absolute;
+}
+
+/* Glows on the sand (lifted with the ground they lie on) */
+.dio-pool {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: translateZ(calc(var(--lvl, 0) * var(--tz) + 0.8px));
+  pointer-events: none;
+}
+.dio-pool > span {
+  position: absolute;
+  left: -75px;
+  top: -42px;
+  width: 150px;
+  height: 84px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 222, 140, 0.85), rgba(255, 222, 140, 0.35) 55%, rgba(255, 222, 140, 0));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+.dio-pool-mithi > span,
+.dio-pool-karachi > span {
+  opacity: 0.55;
+}
+
+/* The processions: placed on their route (inline transform) */
+.dio-walk {
+  left: 0;
+  top: 0;
+}
+.dio-walk-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(76px * var(--ws));
+  height: calc(13px * var(--ws));
+  margin: calc(-6px * var(--ws)) 0 0 calc(-32px * var(--ws));
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(70, 38, 18, 0.3), rgba(70, 38, 18, 0));
+  pointer-events: none;
+}
+
+/* Plaques: the place, and for the brides' towns the couple and their day */
+.dio-plaque {
+  position: absolute;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  transform-origin: 50% 100%;
+  transform: translate(-50%, 0) scale(var(--ps));
+}
+.dio-plaque:focus {
+  outline: none;
+}
+.dio-plaque:focus-visible .dio-plaque-in {
+  outline: 2px solid #8e3025;
+  outline-offset: 3px;
+}
+.dio-plaque-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 9px 20px 10px;
+  border: 1px solid rgba(184, 149, 82, 0.9);
+  border-radius: 7px;
+  background: linear-gradient(180deg, #fffcf4 0%, #f7ecd6 100%);
+  box-shadow:
+    inset 0 0 0 3px #fffaf0,
+    inset 0 0 0 4px rgba(184, 149, 82, 0.4),
+    0 12px 24px -10px rgba(87, 26, 28, 0.45),
+    0 0 0 0 rgba(233, 196, 106, 0);
+  white-space: nowrap;
+  transition: box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+.dio-plaque-town {
+  font-family: Cinzel, 'Noto Naskh Arabic', Georgia, serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #86672a;
+  margin-inline-start: 0.3em;
+}
+.dio-plaque-kunri .dio-plaque-town {
+  font-size: 16px;
+  letter-spacing: 0.26em;
+  color: #571a1c;
+}
+.dio-plaque-names {
+  margin-top: 2px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: #571a1c;
+}
+.dio-plaque-rule {
+  width: 56px;
+  height: 1px;
+  margin: 5px 0 4px;
+  background: linear-gradient(90deg, rgba(184, 149, 82, 0), #b89552, rgba(184, 149, 82, 0));
+}
+.dio-plaque-date {
+  font-family: 'Cormorant Garamond', 'Noto Naskh Arabic', Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #8e3025;
+}
+.dio-plaque-caption {
+  margin-top: 1px;
+  font-family: 'Cormorant Garamond', 'Noto Naskh Arabic', Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 600;
+  color: #86672a;
+}
+.dio-plaque-stem {
+  width: 1px;
+  height: 20px;
+  background: linear-gradient(180deg, #b89552, rgba(184, 149, 82, 0.35));
+}
+.dio-root[data-layout='tall'] .dio-plaque-in {
+  padding: 7px 13px 8px;
+}
+.dio-root[data-layout='tall'] .dio-plaque-names {
+  font-size: 21px;
+}
+.dio-root[data-layout='tall'] .dio-plaque-date {
+  font-size: 14px;
+}
+.dio-root[data-layout='tall'] .dio-plaque-town {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+}
+.dio-root[data-layout='tall'] .dio-plaque-kunri .dio-plaque-town {
+  font-size: 14px;
+}
+.dio-root[data-layout='tall'] .dio-plaque-caption {
+  font-size: 15px;
+}
+/* Urdu and Sindhi: no tracking or italics in Arabic script */
+html[dir='rtl'] .dio-plaque-town,
+html[dir='rtl'] .dio-plaque-caption {
+  letter-spacing: 0;
+  font-style: normal;
+  margin-inline-start: 0;
+}
+html[dir='rtl'] .dio-plaque-town {
+  font-size: 16px;
+  line-height: 1.5;
+}
+html[dir='rtl'] .dio-plaque-kunri .dio-plaque-town {
+  font-size: 20px;
+}
+
+/* The places answer the pointer */
+.dio-place .dio-sprite {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Highlights: a place lights its plaque; a bride's town lights its own route and dims the other,
+   Kunri lights both routes and its marker's glow */
+.dio-route {
+  transition: opacity 0.45s ease;
+}
+.dio-glow {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.dio-shimmer {
+  stroke-dasharray: 0.07 0.93;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.dio-root[data-focus='mithi'] .dio-route-karachi,
+.dio-root[data-focus='karachi'] .dio-route-mithi {
+  opacity: 0.32;
+}
+.dio-root[data-focus='mithi'] .dio-route-mithi .dio-glow,
+.dio-root[data-focus='karachi'] .dio-route-karachi .dio-glow,
+.dio-root[data-focus='kunri'] .dio-glow {
+  opacity: 1;
+}
+.dio-root[data-focus='mithi'] .dio-route-mithi .dio-shimmer,
+.dio-root[data-focus='karachi'] .dio-route-karachi .dio-shimmer,
+.dio-root[data-focus='kunri'] .dio-shimmer {
+  opacity: 0.95;
+  animation: dio-shimmer 2.4s linear infinite;
+}
+.dio-root[data-focus='kunri'] .dio-plaque-kunri .dio-plaque-in,
+.dio-root[data-focus='mithi'] .dio-plaque-mithi .dio-plaque-in,
+.dio-root[data-focus='karachi'] .dio-plaque-karachi .dio-plaque-in {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 0 0 3px #fffaf0,
+    inset 0 0 0 4px rgba(184, 149, 82, 0.75),
+    0 16px 28px -10px rgba(87, 26, 28, 0.5),
+    0 0 26px 4px rgba(233, 196, 106, 0.55);
+}
+.dio-root[data-focus='kunri'] .dio-pool-kunri > span,
+.dio-root[data-focus='mithi'] .dio-pool-mithi > span,
+.dio-root[data-focus='karachi'] .dio-pool-karachi > span {
+  opacity: 1;
+  transform: scale(1.35);
+}
+.dio-root[data-focus='mithi'] .dio-plaque-karachi .dio-plaque-in,
+.dio-root[data-focus='karachi'] .dio-plaque-mithi .dio-plaque-in {
+  opacity: 0.72;
+}
+
+@keyframes dio-shimmer {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* Ambient touches while on screen: Kunri's glow breathing, the horses' gait */
+.dio-root[data-live] .dio-pool-kunri > span {
+  animation: dio-breathe 3.4s ease-in-out infinite alternate;
+}
+.dio-root[data-live] .dio-gait {
+  animation: dio-gait 0.75s ease-in-out infinite alternate;
+}
+@keyframes dio-breathe {
+  from {
+    transform: scale(0.92);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+@keyframes dio-gait {
+  to {
+    transform: translateY(-1.2px);
+  }
+}
+.dio-root[data-focus='kunri'] .dio-pool-kunri > span {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dio-root .dio-pool-kunri > span,
+  .dio-root .dio-gait,
+  .dio-root .dio-shimmer {
+    animation: none !important;
+  }
+  .dio-root .dio-shimmer {
+    opacity: 0 !important;
+  }
+  .dio-plaque-in,
+  .dio-pool > span,
+  .dio-route,
+  .dio-glow {
+    transition: none;
+  }
+}
+
 /* ── The invitation card ──────────────────────────────────────────────────
    Everything inside is sized in em from this one font size; --fit (set by
    InvitationCard) shrinks the whole card so it fits on one screen. */
