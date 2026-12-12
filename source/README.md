@@ -123,16 +123,26 @@ over through an AudioContext unlocked in the same tap.
    way in a shorter run, framed for a tall screen, and end with the caption under the chowk. Where 3D
    can't run, and with reduced motion, the pictures stand in (on phones the front picture, once,
    centred and whole, with the caption under it).
-6. **Wedding Festivities** (`components/events`): one scalloped card per ceremony (numbered in the order
+6. **The Two Baraats** (`components/baraat_routes`): a miniature landscape in CSS 3D (no WebGL): a
+   sandstone board with terraced hills, villages, gardens and the two brides' wedding pavilions, seen
+   from a high three-quarter angle. As the section scrolls in (nothing is pinned; scrolling back plays
+   it backwards) the land rises, the camera moves in on Kunri's gold marker, the golden route to each
+   bride's town draws, the two processions set out and the names and dates appear, then the camera
+   settles on the overview. The couples, days and towns come from `couples` and the Vivah events, as on
+   the hero. Hover, tap or focus a place to light it and its route; on desktop the pointer tilts the
+   camera. Phones get their own deeper board with fewer pieces; with reduced motion the overview is
+   shown at once. The landscape is a symbolic illustration (it says so under the board): the towns'
+   places and the routes are composed for the story, not taken from a map (`diorama/layout.js`).
+7. **Wedding Festivities** (`components/events`): one scalloped card per ceremony (numbered in the order
    of `events`), in one swipeable carousel per wedding (arrows and dots; each wedding in
    `rsvp.weddings` takes the ceremonies up to its `to` day), then one calendar button, "Add all N events to my calendar" (`CalendarMenu`, N counted
    from `events`): a single `pamoora-wedding.ics` with every ceremony (Apple Calendar, Outlook, Samsung
    and most phones), plus a Google Calendar link per ceremony (Google Calendar adds one event per link).
-7. **Venues & Directions** (`components/venues`): tabbed locations with Google Maps embed and directions.
-8. **Things to Know** (`components/guide`): who to contact.
-9. **Confirm Your Presence** (`components/rsvp`): RSVP on a royal scroll, sent on WhatsApp (or to a
+8. **Venues & Directions** (`components/venues`): tabbed locations with Google Maps embed and directions.
+9. **Things to Know** (`components/guide`): who to contact.
+10. **Confirm Your Presence** (`components/rsvp`): RSVP on a royal scroll, sent on WhatsApp (or to a
    Google Sheet), with a festive confirmation.
-10. **Grand finale** (`components/finale`): lit pavilion over a lotus pond at dusk, floating diyas,
+11. **Grand finale** (`components/finale`): lit pavilion over a lotus pond at dusk, floating diyas,
    elephants, a live countdown to `finale.countdownTo` and the family blessing.
 
 **Ceremonies whose details are not final** (`events` in `wedding.js`): leave `start`/`end` as `null` and
@@ -163,8 +173,9 @@ once `rsvp.whatsapp` is set).
 Each venue's `mapQuery` drives both the embedded map and the Get Directions button. Use a Plus Code
 (`'5HF8+WMG, Kunri, Pakistan'`) or exact coordinates (`'25.1780,69.5660'`). A Google Maps pin link
 (`maps.app.goo.gl/…`) can go in `mapUrl`: Get Directions then opens that pin. A venue whose `name` is
-still `null` shows "Venue to be announced"; with no `mapQuery` (and no `mapUrl`) it shows "Directions to
-be announced" and a placeholder instead of the map.
+still `null` is left out of the Venues tabs until it is named (its ceremonies still say "Venue to be
+announced"); with no `mapQuery` (and no `mapUrl`) a named venue shows "Directions to be announced" and a
+placeholder instead of the map.
 
 ## RSVP delivery
 

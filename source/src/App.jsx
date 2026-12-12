@@ -5,7 +5,6 @@ import HeroScene from './components/hero/HeroScene';
 import GardenCourtyardScene from './components/garden/GardenCourtyardScene';
 import MandapPassage from './components/mandap/MandapPassage';
 import CouplesSection from './components/couples/CouplesSection';
-import SaatVachanSection from './components/saat_vachan/SaatVachanSection';
 import BaraatRoutes from './components/baraat_routes/BaraatRoutes';
 import AjrakDivider from './components/ui/AjrakDivider';
 import EventsSection from './components/events/EventsSection';
@@ -34,7 +33,7 @@ import { TWINS_PORTRAIT, preloadPhotos } from './photos';
 // The parts of the page after the hero: the garden, mandap, couples, village, events, venues, guest guide,
 // RSVP, finale and the footer. Behind the opening doors they are built one at a time, so the doors appear
 // sooner and stay quick to answer while the rest of the page is being prepared.
-const LATER_PARTS = 14;
+const LATER_PARTS = 13;
 const whenIdle = (fn) =>
   window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 400 }) : window.setTimeout(fn, 40);
 const cancelIdle = (id) => (window.cancelIdleCallback ? window.cancelIdleCallback(id) : window.clearTimeout(id));
@@ -141,8 +140,7 @@ function AppContent() {
       <AjrakDivider key="dv-baraat-events" />,
       /* Phase 3 · Timeline, venues */
       <EventsSection key="events" wedding={w} />,
-      <SaatVachanSection key="saat-vachan" />,
-      <AjrakDivider key="dv-saat-venues" />,
+      <AjrakDivider key="dv-events-venues" />,
       <VenuesSection key="venues" wedding={w} />,
       /* Phase 4 · Guest guide, RSVP, lotus-pond finale with countdown */
       <GuestGuide key="guide" wedding={w} />,

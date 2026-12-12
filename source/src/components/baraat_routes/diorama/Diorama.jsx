@@ -7,13 +7,14 @@ import { byLength, pointOn } from './layout';
  *
  *   ground    one SVG on the board's top: sand, fields, gardens, a pond, the shadows of every piece
  *   terraces  raised plates (the elevation levels), each lifted on the board's z axis
- *   routes    the two golden journey ribbons, revealed by the scroll through their masks
+ *   routes    the two golden journey ribbons, drawn in by their dash offsets as the page scrolls
  *   pieces    houses, trees, pavilions, the Kunri marker and the processions stand upright on the
  *             board and turn to face the camera (.dio-up), so they read as models on a table
  *   plaques   the place names, the couples and their dates, standing above their towns
  *
- * Everything that moves is driven by CSS variables the section writes on scroll (see useJourney):
- * no React render runs while the page scrolls or the pointer moves.
+ * As rendered here it is the finished overview. useJourney moves it on scroll by writing each
+ * piece's own transform and opacity (found by its class and data attributes): no React render runs
+ * while the page scrolls or the pointer moves.
  */
 
 const r1 = (v) => Math.round(v * 10) / 10;

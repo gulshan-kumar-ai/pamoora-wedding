@@ -86,7 +86,8 @@ function VenuePanel({ venue }) {
 
 /** Tabbed location switcher with address, landmarks, directions and an embedded map. */
 export default function VenuesSection({ wedding }) {
-  const { venues } = wedding;
+  // Only the venues the family has named: the Vivah venues in Mithi and Karachi join the tabs once theirs are known
+  const venues = wedding.venues.filter((v) => v.name);
   const { t, rtl } = useLanguage();
   const [active, setActive] = useState(0);
   const tabsRef = useRef([]);
