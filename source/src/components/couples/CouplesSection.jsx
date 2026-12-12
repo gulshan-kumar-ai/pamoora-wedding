@@ -98,7 +98,8 @@ function CouplePage({ couple, index, active, opened, side }) {
   const shown = active && opened;
 
   // A closed page lies turned aside towards the side it was turned to: lifted off the album about
-  // the page's own edge, a few degrees only, and faded out
+  // the page's own edge, a few degrees only, and faded out. While it turns it lies over the page
+  // that is opening; once turned it is hidden.
   const page = {
     rest: { opacity: 1, rotateY: 0, x: 0, visibility: 'visible' },
     open: { opacity: 1, rotateY: 0, x: 0, visibility: 'visible', transition: { duration: 0.8, delay: 0.2, ease: EASE } },
@@ -120,7 +121,7 @@ function CouplePage({ couple, index, active, opened, side }) {
       inert={active ? undefined : ''}
       tabIndex={active ? 0 : -1}
       className="album-paper album-sheet relative flex flex-col justify-center px-4 pb-7 pt-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-gold sm:px-10 sm:pb-11 sm:pt-12 lg:px-12 [grid-area:1/1]"
-      style={{ zIndex: active ? 2 : 1, transformPerspective: 1800, transformOrigin: side < 0 ? '0% 50%' : '100% 50%' }}
+      style={{ zIndex: active ? 1 : 2, transformPerspective: 1800, transformOrigin: side < 0 ? '0% 50%' : '100% 50%' }}
       variants={page}
       initial={false}
       animate={active ? (opened ? 'open' : 'rest') : 'closed'}

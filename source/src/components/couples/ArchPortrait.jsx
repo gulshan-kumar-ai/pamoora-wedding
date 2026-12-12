@@ -90,6 +90,9 @@ function Frame({ uid, glint }) {
           <stop offset="0.86" stopColor="#D8BD7C" />
           <stop offset="1" stopColor="#8A6A2A" />
         </linearGradient>
+        <filter id={`${uid}-soft`} x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur stdDeviation="1.8" />
+        </filter>
         <linearGradient id={`${uid}-bud`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#F4E5B4" />
           <stop offset="0.55" stopColor="#B89552" />
@@ -112,10 +115,11 @@ function Frame({ uid, glint }) {
           pathLength="1000"
           className="pf-glint"
           fill="none"
-          stroke="#FFF8E2"
-          strokeWidth="6"
+          stroke="#FFF3CF"
+          strokeWidth="5"
           strokeLinecap="round"
-          strokeDasharray="80 1000"
+          strokeDasharray="60 1000"
+          filter={`url(#${uid}-soft)`}
         />
       )}
 
