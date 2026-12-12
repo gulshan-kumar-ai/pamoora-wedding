@@ -1813,6 +1813,12 @@ html[dir='rtl'] .dio-plaque-kunri .dio-plaque-town {
     width: min(100%, 15.75rem);
   }
 }
+/* A phone held sideways is short: smaller frames, so a portrait and its name fit on the screen */
+@media (orientation: landscape) and (max-height: 500px) {
+  .album-frame {
+    width: min(100%, 10.5rem);
+  }
+}
 .pf-glint {
   stroke-dashoffset: 60;
   opacity: 0;
@@ -1834,6 +1840,11 @@ html[dir='rtl'] .dio-plaque-kunri .dio-plaque-town {
     stroke-dashoffset: -1000;
     opacity: 0;
   }
+}
+/* The small capitals of the album (roles, tagline, the plate) read too small in Arabic script */
+html[dir='rtl'] .album-label {
+  font-size: 0.95rem;
+  line-height: 1.6;
 }
 @media (prefers-reduced-motion: reduce) {
   .twins-frame.is-lit .twins-sheen,

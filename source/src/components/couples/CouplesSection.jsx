@@ -99,17 +99,11 @@ function CouplePage({ couple, index, active, opened, side }) {
 
   // A closed page lies turned aside towards the side it was turned to: lifted off the album about
   // the page's own edge, a few degrees only, and faded out. While it turns it lies over the page
-  // that is opening; once turned it is hidden.
+  // that is opening; once turned it is hidden (by CSS, a moment after it closes).
   const page = {
-    rest: { opacity: 1, rotateY: 0, x: 0, visibility: 'visible' },
-    open: { opacity: 1, rotateY: 0, x: 0, visibility: 'visible', transition: { duration: 0.8, delay: 0.2, ease: EASE } },
-    closed: {
-      opacity: 0,
-      rotateY: 16 * side,
-      x: 14 * side,
-      transition: { duration: 0.55, ease: [0.4, 0, 0.2, 1] },
-      transitionEnd: { visibility: 'hidden' },
-    },
+    rest: { opacity: 1, rotateY: 0, x: 0 },
+    open: { opacity: 1, rotateY: 0, x: 0, transition: { duration: 0.8, delay: 0.2, ease: EASE } },
+    closed: { opacity: 0, rotateY: 16 * side, x: 14 * side, transition: { duration: 0.55, ease: [0.4, 0, 0.2, 1] } },
   };
 
   return (
@@ -120,7 +114,7 @@ function CouplePage({ couple, index, active, opened, side }) {
       aria-hidden={active ? undefined : 'true'}
       inert={active ? undefined : ''}
       tabIndex={active ? 0 : -1}
-      className="album-paper album-sheet relative flex flex-col justify-center px-4 pb-7 pt-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-gold sm:px-10 sm:pb-11 sm:pt-12 lg:px-12 [grid-area:1/1]"
+      className={`album-paper relative flex flex-col justify-center ${active ? 'visible' : 'invisible [transition:visibility_0s_linear_0.6s]'} px-4 pb-7 pt-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-gold sm:px-10 sm:pb-11 sm:pt-12 lg:px-12 [grid-area:1/1]`}
       style={{ zIndex: active ? 1 : 2, transformPerspective: 1800, transformOrigin: side < 0 ? '0% 50%' : '100% 50%' }}
       variants={page}
       initial={false}
@@ -141,7 +135,7 @@ function CouplePage({ couple, index, active, opened, side }) {
             initial={couple.groom}
             tone="groom"
             shown={shown}
-            className="lg:order-1"
+            className="lg:order-1 lg:self-start"
           />
           <ArchPortrait
             name={brideFull(couple)}
@@ -152,12 +146,12 @@ function CouplePage({ couple, index, active, opened, side }) {
             initial={couple.bride}
             tone="bride"
             shown={shown}
-            className="lg:order-3"
+            className="lg:order-3 lg:self-start"
           />
         </div>
 
         <div className="text-center lg:order-2">
-          <motion.p variants={words} custom={0} className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-royal-gold-deep sm:text-xs">
+          <motion.p variants={words} custom={0} className="album-label font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-royal-gold-deep sm:text-[12px]">
             {couple.tagline}
           </motion.p>
           <h3 dir="ltr" className="mt-3 flex flex-wrap items-baseline justify-center gap-x-3 font-display font-semibold leading-none text-royal-burgundy lg:mt-4 lg:flex-col lg:items-center lg:gap-y-1">

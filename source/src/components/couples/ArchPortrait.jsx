@@ -246,10 +246,10 @@ const Caption = ({ title, name, role }) => (
         <span className="h-px w-4 bg-gradient-to-l from-transparent to-royal-gold sm:w-6" aria-hidden="true" />
       </span>
     )}
-    <span dir="ltr" className="mt-1 block text-balance font-display text-[clamp(1.12rem,4.4vw,1.75rem)] font-semibold leading-tight text-royal-burgundy">
+    <span dir="ltr" className="mt-1 block text-balance font-display text-[clamp(1.12rem,4.4vw,1.75rem)] font-semibold leading-tight text-royal-burgundy lg:text-[clamp(1.25rem,1.85vw,1.75rem)]">
       {name}
     </span>
-    <span className="mt-1.5 block font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-royal-gold-deep sm:text-xs">{role}</span>
+    <span className="album-label mt-1.5 block font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-royal-gold-deep sm:text-[12px]">{role}</span>
   </figcaption>
 );
 

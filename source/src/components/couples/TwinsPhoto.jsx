@@ -46,7 +46,7 @@ export default function TwinsPhoto({ alt, label }) {
         </div>
       </Tilt3D>
       {label && (
-        <figcaption className="royal-panel absolute bottom-0 left-1/2 z-10 -translate-x-1/2 translate-y-1/2 whitespace-nowrap px-5 py-1.5 font-caps text-[11px] font-semibold uppercase tracking-[0.32em] text-royal-burgundy sm:px-7 sm:py-2 sm:text-xs">
+        <figcaption className="royal-panel absolute bottom-0 left-1/2 z-10 -translate-x-1/2 translate-y-1/2 whitespace-nowrap px-5 py-1.5 album-label font-caps text-[11px] font-semibold uppercase tracking-[0.32em] text-royal-burgundy sm:px-7 sm:py-2 sm:text-[12px]">
           {label}
         </figcaption>
       )}
