@@ -280,7 +280,7 @@ export default function ArchPortrait({ name, title, role, photo, alt, initial, t
 
   return (
     <figure className={`flex flex-col items-center ${className}`}>
-      <div className="album-frame relative w-full" style={{ perspective: '900px' }}>
+      <div className="album-frame relative" style={{ perspective: '900px' }}>
         <motion.div
           className="relative aspect-[240/320] w-full"
           style={{ transformStyle: 'preserve-3d', rotateX: tiltable ? rotateX : 0, rotateY: tiltable ? rotateY : 0 }}

@@ -100,13 +100,12 @@ function CouplePage({ couple, index, active, opened, side }) {
   // A closed page lies turned aside towards the side it was turned to: lifted off the album about
   // the page's own edge, a few degrees only, and faded out
   const page = {
-    rest: { opacity: 1, rotateY: 0, x: 0, visibility: 'visible', zIndex: 2 },
-    open: { opacity: 1, rotateY: 0, x: 0, visibility: 'visible', zIndex: 2, transition: { duration: 0.8, delay: 0.2, ease: EASE } },
+    rest: { opacity: 1, rotateY: 0, x: 0, visibility: 'visible' },
+    open: { opacity: 1, rotateY: 0, x: 0, visibility: 'visible', transition: { duration: 0.8, delay: 0.2, ease: EASE } },
     closed: {
       opacity: 0,
       rotateY: 16 * side,
       x: 14 * side,
-      zIndex: 1,
       transition: { duration: 0.55, ease: [0.4, 0, 0.2, 1] },
       transitionEnd: { visibility: 'hidden' },
     },
@@ -120,8 +119,8 @@ function CouplePage({ couple, index, active, opened, side }) {
       aria-hidden={active ? undefined : 'true'}
       inert={active ? undefined : ''}
       tabIndex={active ? 0 : -1}
-      className="album-paper album-sheet relative px-4 pb-7 pt-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-gold sm:px-10 sm:pb-11 sm:pt-12 lg:px-12 [grid-area:1/1]"
-      style={{ transformPerspective: 1800, transformOrigin: side < 0 ? '0% 50%' : '100% 50%' }}
+      className="album-paper album-sheet relative flex flex-col justify-center px-4 pb-7 pt-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-gold sm:px-10 sm:pb-11 sm:pt-12 lg:px-12 [grid-area:1/1]"
+      style={{ zIndex: active ? 2 : 1, transformPerspective: 1800, transformOrigin: side < 0 ? '0% 50%' : '100% 50%' }}
       variants={page}
       initial={false}
       animate={active ? (opened ? 'open' : 'rest') : 'closed'}
@@ -231,20 +230,20 @@ export default function CouplesSection({ wedding }) {
       <div className="relative mx-auto max-w-6xl">
         <TwinsPhoto alt={twins} label={t('twins')} />
 
-        <div ref={albumRef} className="mt-12 sm:mt-16">
+        <motion.div
+          ref={albumRef}
+          className="mt-12 sm:mt-16"
+          initial={{ y: 30, rotateX: 6 }}
+          whileInView={{ y: 0, rotateX: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 1, ease: EASE }}
+          style={{ transformPerspective: 1600, transformOrigin: '50% 0%' }}
+        >
           <AlbumTabs couples={couples} active={active} onChange={choose} />
 
           {/* The album: a still page underneath (with the edges of the pages below it) and the
               couples' pages on top of it, in one place */}
-          <motion.div
-            ref={bookRef}
-            className="relative isolate"
-            initial={{ y: 28, rotateX: 6 }}
-            whileInView={{ y: 0, rotateX: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 1, ease: EASE }}
-            style={{ transformPerspective: 1600, transformOrigin: '50% 0%' }}
-          >
+          <div ref={bookRef} className="relative isolate">
             <div aria-hidden="true" className="album-base absolute inset-0">
               <span className="album-edge album-edge-1" />
               <span className="album-edge album-edge-2" />
@@ -263,8 +262,8 @@ export default function CouplesSection({ wedding }) {
                 />
               ))}
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
