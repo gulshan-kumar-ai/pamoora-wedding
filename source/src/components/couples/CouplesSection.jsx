@@ -1,41 +1,79 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
 import ArchPortrait from './ArchPortrait';
 import GalleryCarousel from './GalleryCarousel';
+import TwinsPhoto from './TwinsPhoto';
+import { FiligreeCorners } from './AlbumOrnaments';
 import Ornament from '../ui/Ornament';
-import Tilt3D from '../ui/Tilt3D';
-import { brideFormal, brideFull, groomFull } from '../ui/names';
+import { brideFull, groomFull } from '../ui/names';
 import { useLanguage } from '../../i18n';
-import { TWINS_PORTRAIT } from '../../photos';
+import { scrollToY } from '../../hooks/useSmoothScroll';
 
-function CoupleToggle({ couples, active, onChange }) {
-  const { t } = useLanguage();
+/*
+ * Meet the Couples, as a royal wedding album: the twins' photograph as its frontispiece, then one
+ * album page per couple, chosen with two tabs along the top of the page. Both pages lie in the same
+ * place (so nothing below moves when the guest switches); the open one is on top, and switching
+ * turns it gently aside while the other settles in, the way a page of an album is turned.
+ */
+
+const EASE = [0.22, 1, 0.36, 1];
+
+/** The two album tabs. The burgundy of the chosen tab slides across as the choice changes. */
+function AlbumTabs({ couples, active, onChange }) {
+  const { t, rtl } = useLanguage();
+  const tabs = useRef([]);
+
+  const onKeyDown = (e) => {
+    const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
+    const back = rtl ? 'ArrowRight' : 'ArrowLeft';
+    const n = couples.length;
+    let next = null;
+    if (e.key === forward) next = (active + 1) % n;
+    else if (e.key === back) next = (active - 1 + n) % n;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = n - 1;
+    if (next == null) return;
+    e.preventDefault();
+    onChange(next);
+    tabs.current[next]?.focus();
+  };
+
   return (
-    <div role="tablist" aria-label={t('chooseCouple')} className="mx-auto flex w-full max-w-md rounded-full border border-gold/70 bg-ivory p-1.5 shadow-[0_8px_24px_rgba(80,30,10,0.08)]">
+    <div
+      role="tablist"
+      aria-label={t('chooseCouple')}
+      onKeyDown={onKeyDown}
+      className="relative z-10 mx-auto -mb-px flex w-full max-w-[36rem] items-end gap-1.5 px-3 sm:gap-2.5 sm:px-6"
+    >
       {couples.map((c, i) => {
         const selected = i === active;
         return (
           <button
             key={c.groom}
+            ref={(el) => (tabs.current[i] = el)}
             type="button"
             role="tab"
             id={`couple-tab-${i}`}
             aria-selected={selected}
-            aria-controls="couple-panel"
+            aria-controls={`couple-panel-${i}`}
+            tabIndex={selected ? 0 : -1}
             onClick={() => onChange(i)}
-            className={`relative flex-1 rounded-full px-2.5 py-2.5 font-display text-[15px] font-semibold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron min-[380px]:text-lg sm:px-4 sm:py-3 sm:text-xl ${
-              selected ? 'text-ivory' : 'text-crimson hover:text-crimson-dark'
+            className={`album-tab group relative flex min-h-[52px] flex-1 items-center justify-center px-2 pb-2.5 pt-3 font-display text-[17px] font-semibold leading-none transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-deep min-[380px]:text-lg sm:min-h-[60px] sm:px-4 sm:text-2xl ${
+              selected ? 'text-royal-ivory' : 'text-royal-burgundy hover:text-royal-red'
             }`}
           >
             {selected && (
               <motion.span
-                layoutId="couple-pill"
-                className="absolute inset-0 rounded-full bg-sindoor shadow-md"
-                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-              />
+                layoutId="album-tab"
+                aria-hidden="true"
+                className="album-tab-active absolute inset-x-0 -top-1.5 bottom-0"
+                transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+              >
+                <span className="album-tab-gem" />
+              </motion.span>
             )}
-            <span className="relative" dir="ltr">
-              {c.groom} <span className="italic opacity-90">&amp;</span> {c.bride}
+            <span className="relative whitespace-nowrap" dir="ltr">
+              {c.groom} <span className={`italic ${selected ? 'text-royal-gold' : 'text-royal-gold-deep'}`}>&amp;</span> {c.bride}
             </span>
           </button>
         );
@@ -44,31 +82,65 @@ function CoupleToggle({ couples, active, onChange }) {
   );
 }
 
-function CouplePanel({ couple, index }) {
+// The words of an open page arrive one after another; on a closed page they wait out of sight, ready
+// to arrive again the next time it opens (after it has finished turning away)
+const words = {
+  rest: { opacity: 0, y: 14 },
+  open: (i) => ({ opacity: 1, y: 0, transition: { duration: 0.8, delay: 0.32 + i * 0.09, ease: EASE } }),
+  closed: { opacity: 0, y: 14, transition: { duration: 0, delay: 0.6 } },
+};
+
+/** One album page: the groom, the couple and their story, the bride (and their photos, once added). */
+function CouplePage({ couple, index, active, opened, side }) {
   const { t } = useLanguage();
   const photos = couple.gallery.filter((g) => g.src);
   const pair = `${couple.groom} & ${couple.bride}`;
+  const shown = active && opened;
+
+  // A closed page lies turned aside towards the side it was turned to: lifted off the album about
+  // the page's own edge, a few degrees only, and faded out
+  const page = {
+    rest: { opacity: 1, rotateY: 0, x: 0, visibility: 'visible', zIndex: 2 },
+    open: { opacity: 1, rotateY: 0, x: 0, visibility: 'visible', zIndex: 2, transition: { duration: 0.8, delay: 0.2, ease: EASE } },
+    closed: {
+      opacity: 0,
+      rotateY: 16 * side,
+      x: 14 * side,
+      zIndex: 1,
+      transition: { duration: 0.55, ease: [0.4, 0, 0.2, 1] },
+      transitionEnd: { visibility: 'hidden' },
+    },
+  };
 
   return (
     <motion.div
-      key={couple.groom}
-      id="couple-panel"
+      id={`couple-panel-${index}`}
       role="tabpanel"
       aria-labelledby={`couple-tab-${index}`}
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -16 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      aria-hidden={active ? undefined : 'true'}
+      inert={active ? undefined : ''}
+      tabIndex={active ? 0 : -1}
+      className="album-paper album-sheet relative px-4 pb-7 pt-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-gold sm:px-10 sm:pb-11 sm:pt-12 lg:px-12 [grid-area:1/1]"
+      style={{ transformPerspective: 1800, transformOrigin: side < 0 ? '0% 50%' : '100% 50%' }}
+      variants={page}
+      initial={false}
+      animate={active ? (opened ? 'open' : 'rest') : 'closed'}
     >
-      <div className="grid items-center gap-7 sm:gap-10 lg:grid-cols-[1fr_1.15fr_1fr] lg:gap-12">
-        <div className="mx-auto grid w-full max-w-md grid-cols-2 items-start gap-3.5 sm:gap-5 lg:contents">
+      <div className="pointer-events-none absolute inset-2.5 sm:inset-3.5" aria-hidden="true">
+        <FiligreeCorners className="h-7 w-7 sm:h-10 sm:w-10" />
+      </div>
+
+      <div className="relative grid items-center gap-y-6 sm:gap-y-9 lg:grid-cols-[1fr_1.22fr_1fr] lg:gap-x-8 xl:gap-x-12">
+        <div className="mx-auto grid w-full max-w-[34rem] grid-cols-2 items-start gap-x-3 sm:gap-x-8 lg:contents">
           <ArchPortrait
             name={groomFull(couple)}
             title={couple.groomTitle}
             role={t('theGroom')}
             photo={couple.groomPhoto}
             alt={t('portraitOf', { name: groomFull(couple) })}
-            tone="saffron"
+            initial={couple.groom}
+            tone="groom"
+            shown={shown}
             className="lg:order-1"
           />
           <ArchPortrait
@@ -77,26 +149,45 @@ function CouplePanel({ couple, index }) {
             role={t('theBride')}
             photo={couple.bridePhoto}
             alt={t('portraitOf', { name: brideFull(couple) })}
-            monogram={couple.bride}
-            tone="crimson"
+            initial={couple.bride}
+            tone="bride"
+            shown={shown}
             className="lg:order-3"
           />
         </div>
 
         <div className="text-center lg:order-2">
-          <p className="font-sans text-xs font-semibold uppercase tracking-[0.26em] text-saffron-dark">{couple.tagline}</p>
-          <h3 dir="ltr" className="mt-3 font-display text-[clamp(2.4rem,5vw,3.4rem)] font-semibold leading-none text-crimson">
-            {couple.groom} <span className="gold-foil italic">&amp;</span> {couple.bride}
+          <motion.p variants={words} custom={0} className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-royal-gold-deep sm:text-xs">
+            {couple.tagline}
+          </motion.p>
+          <h3 dir="ltr" className="mt-3 flex flex-wrap items-baseline justify-center gap-x-3 font-display font-semibold leading-none text-royal-burgundy lg:mt-4 lg:flex-col lg:items-center lg:gap-y-1">
+            <motion.span variants={words} custom={1} className="text-[clamp(2.2rem,9vw,3rem)] lg:text-[clamp(3rem,4.4vw,3.9rem)]">
+              {couple.groom}
+            </motion.span>
+            <motion.span variants={words} custom={2} className="flex items-center gap-3 text-[clamp(2.1rem,8.5vw,2.8rem)] lg:text-[3.4rem]">
+              <span className="hidden h-px w-12 bg-gradient-to-r from-transparent to-royal-gold lg:block" aria-hidden="true" />
+              <span key={shown ? 'lit' : 'unlit'} className={`royal-foil px-1 font-normal italic ${shown ? 'royal-foil-gleam' : ''}`}>
+                &amp;
+              </span>
+              <span className="hidden h-px w-12 bg-gradient-to-l from-transparent to-royal-gold lg:block" aria-hidden="true" />
+            </motion.span>
+            <motion.span variants={words} custom={3} className="text-[clamp(2.2rem,9vw,3rem)] lg:text-[clamp(3rem,4.4vw,3.9rem)]">
+              {couple.bride}
+            </motion.span>
           </h3>
-          <Ornament className="mx-auto mt-5 h-3 w-48" />
-          <p className="mx-auto mt-5 max-w-md font-display text-xl leading-relaxed text-charcoal">{couple.story}</p>
+          <motion.div variants={words} custom={4}>
+            <Ornament className="mx-auto mt-4 h-3 w-44 sm:mt-5 sm:w-52" />
+          </motion.div>
+          <motion.p variants={words} custom={5} className="mx-auto mt-4 max-w-md font-display text-[1.2rem] leading-relaxed text-charcoal sm:mt-5 sm:text-xl">
+            {couple.story}
+          </motion.p>
         </div>
       </div>
 
       {/* The gallery appears once real photos are added in wedding.js */}
       {photos.length > 0 && (
-        <div className="mt-10 sm:mt-16">
-          <p className="mb-6 text-center font-sans text-xs font-semibold uppercase tracking-[0.26em] text-saffron-dark">{t('moments')}</p>
+        <div className="relative mt-10 sm:mt-14">
+          <p className="mb-6 text-center font-sans text-xs font-semibold uppercase tracking-[0.26em] text-royal-gold-deep">{t('moments')}</p>
           <GalleryCarousel items={photos} label={t('galleryLabel', { couple: pair })} />
         </div>
       )}
@@ -104,50 +195,75 @@ function CouplePanel({ couple, index }) {
   );
 }
 
-/** Warm cream chapter: a toggle between the two couples, their portraits and story. */
+/** Warm cream chapter: the twins' photograph, then an album page for each couple, chosen with tabs. */
 export default function CouplesSection({ wedding }) {
   const { couples } = wedding;
   const [active, setActive] = useState(0);
-  const { t } = useLanguage();
+  const { t, rtl } = useLanguage();
+  const albumRef = useRef(null);
+  const bookRef = useRef(null);
+  // The first page opens (its portraits and words settle in) once the album is in view
+  const opened = useInView(bookRef, { once: true, amount: 0.2 });
+
+  const choose = (i) => {
+    if (i === active) return;
+    setActive(i);
+    // On a short screen, bring the whole page up above the floating dock (keeping the tabs in view)
+    requestAnimationFrame(() => {
+      const album = albumRef.current?.getBoundingClientRect();
+      if (!album) return;
+      const over = album.bottom - (window.innerHeight - 96);
+      const by = Math.min(over, album.top - 16);
+      if (over > 0 && by > 24) scrollToY(window.scrollY + by, 0.9);
+    });
+  };
+
+  const twins = `${groomFull(couples[0])} & ${groomFull(couples[1])} · ${t('twins')}`;
 
   return (
-    <section className="relative bg-ivory-deep px-5 pb-12 pt-8 sm:px-8 sm:pb-28 sm:pt-14" aria-labelledby="couples-heading">
+    <section className="relative bg-ivory-deep px-4 pb-16 pt-8 sm:px-8 sm:pb-28 sm:pt-14" aria-labelledby="couples-heading">
       <h2 id="couples-heading" className="sr-only">
         {t('meetTitle')}
       </h2>
-      <div className="mx-auto max-w-6xl">
+      {/* warm light behind the frontispiece */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[42rem] bg-[radial-gradient(ellipse_44%_50%_at_50%_34%,rgba(255,244,214,0.75),rgba(255,244,214,0))]" />
 
-        {/* Twin grooms portrait — centred, with interactive 3D tilt */}
-        <motion.div
-          initial={{ y: 28 }}
-          whileInView={{ y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-6 flex justify-center sm:mb-14"
-        >
-          <Tilt3D maxTilt={6}>
-            {/* the smaller WebP copy where the browser takes it; display: contents keeps the layout as it was */}
-            <picture className="block">
-              <source srcSet={TWINS_PORTRAIT.webp} type="image/webp" />
-              <img
-                src={TWINS_PORTRAIT.fallback}
-                alt="Grouve (Gaurav) and Gulshan Kumar — the twin grooms"
-                width={540}
-                height={540}
-                loading="lazy"
-                decoding="async"
-                className="w-full max-w-[min(380px,82vw)] rounded-2xl shadow-[0_18px_60px_rgba(80,30,10,0.18)] sm:max-w-[440px]"
-              />
-            </picture>
-          </Tilt3D>
-        </motion.div>
+      <div className="relative mx-auto max-w-6xl">
+        <TwinsPhoto alt={twins} label={t('twins')} />
 
-        <CoupleToggle couples={couples} active={active} onChange={setActive} />
+        <div ref={albumRef} className="mt-12 sm:mt-16">
+          <AlbumTabs couples={couples} active={active} onChange={choose} />
 
-        <div className="mt-6 sm:mt-12">
-          <AnimatePresence mode="wait" initial={false}>
-            <CouplePanel key={active} couple={couples[active]} index={active} />
-          </AnimatePresence>
+          {/* The album: a still page underneath (with the edges of the pages below it) and the
+              couples' pages on top of it, in one place */}
+          <motion.div
+            ref={bookRef}
+            className="relative isolate"
+            initial={{ y: 28, rotateX: 6 }}
+            whileInView={{ y: 0, rotateX: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 1, ease: EASE }}
+            style={{ transformPerspective: 1600, transformOrigin: '50% 0%' }}
+          >
+            <div aria-hidden="true" className="album-base absolute inset-0">
+              <span className="album-edge album-edge-1" />
+              <span className="album-edge album-edge-2" />
+              <div className="album-paper absolute inset-0" />
+            </div>
+            <div className="relative grid">
+              {couples.map((c, i) => (
+                <CouplePage
+                  key={c.groom}
+                  couple={c}
+                  index={i}
+                  active={i === active}
+                  opened={opened}
+                  // a page before the open one rests turned to the spine's side, a later one to the other
+                  side={(i < active ? -1 : 1) * (rtl ? -1 : 1)}
+                />
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
