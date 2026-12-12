@@ -54,23 +54,30 @@ note above the ceremonies says they will be updated, and calendar entries are sa
 
 ## How the hero works
 
-`HeroScene` is a 260vh section with a sticky, full-screen stage. Scroll progress
-(`useScroll`) drives every layer through `useTransform`. Each layer zooms toward the
-temple doorway at its own rate, which gives the depth:
+`HeroScene` is a 260vh section with a sticky, full-screen stage: a royal palace entrance at
+golden hour. Scroll progress (`useScroll`) drives every layer through `useTransform`. Each layer
+zooms toward the palace doorway at its own rate, which gives the depth:
 
 | Layer | Component | Motion |
 | --- | --- | --- |
-| Sky, sun, clouds, birds | `art/SkyArt` | drifts down, 1.12× |
-| Dunes & palms | `art/DistantArt` | 1.5× |
-| Temple + flags | `art/TempleArt` | 3.2× |
-| Mist veil | `layers/HazeLayer` | clears as you scroll |
-| Courtyard, carpet, diyas | `art/CourtyardArt` | 3.6× |
+| Sky, sun, cloud streaks, birds | `art/SkyArt` | drifts down, 1.12× |
+| Dunes, palms, far-off kiosks | `art/DistantArt` | 1.5× |
+| Palace: towers, chhatris, jharokhas, lit doorway, lanterns | `art/TempleArt` | 3.2× |
+| Evening light passing over the stone (computers only) | in `HeroScene` (`.hero-sheen`) | fades as you scroll |
+| Mist veil, golden light at the palace's foot | `layers/HazeLayer` | clears as you scroll |
+| Polished floor, burgundy carpet, petals, diyas | `art/CourtyardArt` | 3.6× |
 | Floral urns, toran | `art/FloralUrn`, `art/Toran` | slide out of frame |
 | Doorway light | in `HeroScene` | fades to ivory → next scene |
 
 Full-scene layers share a 1440 × 900 artboard (`ArtBoard`, `xMidYMax slice`), so
 replacement art lines up if it is exported at that size, bottom-centre aligned.
-The zoom heads for artboard point (720, 700), the foot of the temple steps.
+The zoom heads for artboard point (720, 700), the foot of the palace steps.
+
+Under a mouse, the layers also drift a few pixels against the pointer, the near ones more than
+the far (`data-depth` on each layer's wrapper in `HeroScene`); phones and reduced motion keep
+them still. The title (`HeroTitle`) uses the hero's royal palette, `royal-*` in
+`tailwind.config.js`: burgundy names, antique-gold titles and rules, and the dates and places
+in a small ivory-and-gold panel (`.royal-panel` in `src/index.css`).
 
 Smooth scrolling uses Lenis (`hooks/useSmoothScroll.js`). Reduced-motion users get native
 scrolling and no ambient loops.

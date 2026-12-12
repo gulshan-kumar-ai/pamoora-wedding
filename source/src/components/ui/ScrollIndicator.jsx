@@ -25,8 +25,12 @@ function CompactCue({ style, onClick, cue }) {
   );
 }
 
-/** "Scroll to Enter" cue with a gold bead travelling down a fine line; `compact` gives just a gold arrow. */
-export default function ScrollIndicator({ style, onClick, label, compact = false }) {
+/**
+ * "Scroll to Enter" cue with a gold bead travelling down a fine line; `compact` gives just a gold arrow.
+ * tone="dark" sets it in ivory, for a dark ground (the hero's burgundy carpet).
+ */
+export default function ScrollIndicator({ style, onClick, label, compact = false, tone = 'light' }) {
+  const dark = tone === 'dark';
   const { t } = useLanguage();
   const cue = label || t('scroll');
   if (compact) return <CompactCue style={style} onClick={onClick} cue={cue} />;
@@ -44,11 +48,15 @@ export default function ScrollIndicator({ style, onClick, label, compact = false
         onClick={onClick}
         className="group flex min-h-[44px] flex-col items-center gap-3 rounded-full px-4 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron [@media(max-height:700px)]:gap-2"
       >
-        <span className="text-halo font-sans text-xs font-semibold uppercase tracking-[0.3em] text-charcoal sm:text-[13px]">
+        <span
+          className={`font-sans text-xs font-semibold uppercase tracking-[0.3em] sm:text-[13px] ${
+            dark ? 'text-royal-ivory [text-shadow:0_1px_8px_rgba(30,6,8,0.85),0_0_2px_rgba(30,6,8,0.6)]' : 'text-halo text-charcoal'
+          }`}
+        >
           {cue}
         </span>
         {/* On short screens a shorter line, so the cue stays clear of the dates above it */}
-        <span className="relative block h-12 w-px overflow-hidden bg-charcoal/20 [@media(max-height:700px)]:h-7 short:hidden">
+        <span className={`relative block h-12 w-px overflow-hidden [@media(max-height:700px)]:h-7 short:hidden ${dark ? 'bg-royal-ivory/30' : 'bg-charcoal/20'}`}>
           <span className="amb-bead absolute left-[-1px] top-0 h-3 w-[3px] rounded-full bg-gradient-to-b from-gold to-saffron" />
         </span>
       </button>

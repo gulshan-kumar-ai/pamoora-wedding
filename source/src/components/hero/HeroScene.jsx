@@ -28,7 +28,7 @@ const DOOR_ORIGIN = '50% calc(100% - var(--u) * 200)';
 const DOOR_GLOW_AT = '50% calc(100% - var(--u) * 460)';
 
 /**
- * Scene 1 — Royal temple courtyard at golden hour.
+ * Scene 1 — A royal palace entrance at golden hour.
  *
  * Section is 260svh tall; its inner stage is sticky for the first 160svh so the
  * scroll drives a layered parallax "walk-in", ending in a burst of doorway
@@ -103,6 +103,43 @@ export default function HeroScene({ wedding }) {
     return () => ro.disconnect();
   }, []);
 
+  // Under a mouse, each layer drifts a few pixels against the pointer by its depth (data-depth),
+  // the near ones more than the far: a gentle parallax while the page is at rest. The transforms are
+  // set on each layer directly (a CSS variable on the stage would restyle every shape inside it), and
+  // .hero-depth eases them. Full-scene layers are drawn 2% larger (data-zoom) so no edge ever shows.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || !animateBig || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return undefined;
+    const layers = [...stage.querySelectorAll('[data-depth]')].map((el) => ({
+      el,
+      depth: Number(el.dataset.depth),
+      zoom: el.dataset.zoom ? ` scale(${el.dataset.zoom})` : '',
+    }));
+    let frame = 0;
+    let mx = 0;
+    let my = 0;
+    const apply = () => {
+      frame = 0;
+      layers.forEach(({ el, depth, zoom }) => {
+        el.style.transform = `translate3d(${(-mx * depth).toFixed(2)}px, ${(-my * depth * 0.6).toFixed(2)}px, 0)${zoom}`;
+      });
+    };
+    const move = (e) => {
+      mx = (e.clientX / window.innerWidth) * 2 - 1;
+      my = (e.clientY / window.innerHeight) * 2 - 1;
+      if (!frame) frame = requestAnimationFrame(apply);
+    };
+    apply();
+    window.addEventListener('pointermove', move, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', move);
+      cancelAnimationFrame(frame);
+      layers.forEach(({ el }) => {
+        el.style.transform = '';
+      });
+    };
+  }, [animateBig]);
+
   const enter = () => {
     const el = ref.current;
     if (el) scrollToY(el.offsetTop + el.offsetHeight - window.innerHeight, 1.1);
@@ -116,72 +153,93 @@ export default function HeroScene({ wedding }) {
     <section ref={ref} className="relative h-[160svh] bg-[#D9A577] sm:h-[260svh]" aria-label={t('invitationAria')}>
       <div ref={stageRef} className="stage sticky top-0 h-[100svh] w-full overflow-hidden bg-ivory">
         {/* 1 · Sky */}
-        <ArtLayer image={artwork.sky} style={{ y: skyY, scale: skyScale, transformOrigin: '50% 100%' }}>
-          <SkyArt animate={animateBig} />
-        </ArtLayer>
+        <div className="hero-depth pointer-events-none absolute inset-0" data-depth="3" data-zoom="1.02">
+          <ArtLayer image={artwork.sky} style={{ y: skyY, scale: skyScale, transformOrigin: '50% 100%' }}>
+            <SkyArt animate={animateBig} />
+          </ArtLayer>
+        </div>
 
         {/* 2 · Distant horizon */}
-        <ArtLayer image={artwork.distant} style={{ scale: distantScale, transformOrigin: DOOR_ORIGIN }}>
-          <DistantArt />
-        </ArtLayer>
+        <div className="hero-depth pointer-events-none absolute inset-0" data-depth="5" data-zoom="1.02">
+          <ArtLayer image={artwork.distant} style={{ scale: distantScale, transformOrigin: DOOR_ORIGIN }}>
+            <DistantArt />
+          </ArtLayer>
+        </div>
 
-        {/* 3 · Temple */}
-        <ArtLayer image={artwork.temple} style={{ scale: templeScale, transformOrigin: DOOR_ORIGIN }}>
-          <TempleArt animate={animateBig} />
-        </ArtLayer>
+        {/* 3 · Palace */}
+        <div className="hero-depth pointer-events-none absolute inset-0" data-depth="8" data-zoom="1.02">
+          <ArtLayer image={artwork.temple} style={{ scale: templeScale, transformOrigin: DOOR_ORIGIN }}>
+            <TempleArt animate={animateBig} />
+          </ArtLayer>
+        </div>
 
-        {/* 4 · Mist */}
-        <HazeLayer
-          veilStyle={{ opacity: veilOpacity }}
-          style={{ scale: hazeScale, opacity: hazeOpacity, transformOrigin: DOOR_ORIGIN }}
-        />
+        {/* Evening light passing slowly over the stone (computers only) */}
+        {animateBig && (
+          <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ opacity: veilOpacity }}>
+            <div className="hero-sheen amb amb-sheen absolute inset-y-0 left-[-30%] w-[160%]" style={{ '--dur': '26s' }} />
+          </motion.div>
+        )}
+
+        {/* 4 · Mist and golden light at the palace's foot */}
+        <div className="hero-depth pointer-events-none absolute inset-0" data-depth="8" data-zoom="1.02">
+          <HazeLayer
+            veilStyle={{ opacity: veilOpacity }}
+            style={{ scale: hazeScale, opacity: hazeOpacity, transformOrigin: DOOR_ORIGIN }}
+          />
+        </div>
 
         {/* 5 · Courtyard floor, carpet, diya rows */}
-        <ArtLayer image={artwork.courtyard} style={{ scale: floorScale, transformOrigin: DOOR_ORIGIN }}>
-          <CourtyardArt animate={animateBig} />
-        </ArtLayer>
+        <div className="hero-depth pointer-events-none absolute inset-0" data-depth="11" data-zoom="1.02">
+          <ArtLayer image={artwork.courtyard} style={{ scale: floorScale, transformOrigin: DOOR_ORIGIN }}>
+            <CourtyardArt animate={animateBig} />
+          </ArtLayer>
+        </div>
 
         {/* 6 · Foreground urns with brass diyas */}
-        <ArtLayer
-          image={artwork.urnLeft}
-          className="absolute bottom-[-2svh] left-[-6vw] w-[clamp(120px,22vw,340px)] sm:left-[1vw]"
-          imageClassName="h-auto w-full"
-          style={{ x: urnLeftX, y: urnY, scale: urnScale, transformOrigin: '0% 100%' }}
-        >
-          <FloralUrn className="h-auto w-full md:drop-shadow-[0_18px_30px_rgba(80,30,10,0.35)]" seed={3} animate={animate} />
-          <Diya className="absolute bottom-[2%] right-[-38%] hidden w-[44%] md:block" animate={animateBig} seed={4} />
-        </ArtLayer>
-        <ArtLayer
-          image={urnRightImage}
-          className="absolute bottom-[-2svh] right-[-6vw] w-[clamp(120px,22vw,340px)] sm:right-[1vw]"
-          imageClassName={`h-auto w-full ${artwork.urnRight ? '' : '-scale-x-100'}`}
-          style={{ x: urnRightX, y: urnY, scale: urnScale, transformOrigin: '100% 100%' }}
-        >
-          <FloralUrn className="h-auto w-full -scale-x-100 md:drop-shadow-[0_18px_30px_rgba(80,30,10,0.35)]" seed={5} animate={animate} />
-          <Diya className="absolute bottom-[2%] left-[-38%] hidden w-[44%] md:block" animate={animateBig} seed={9} />
-        </ArtLayer>
+        <div className="hero-depth pointer-events-none absolute inset-0" data-depth="18">
+          <ArtLayer
+            image={artwork.urnLeft}
+            className="absolute bottom-[-2svh] left-[-6vw] w-[clamp(120px,22vw,340px)] sm:left-[1vw] short:w-[17vw]"
+            imageClassName="h-auto w-full"
+            style={{ x: urnLeftX, y: urnY, scale: urnScale, transformOrigin: '0% 100%' }}
+          >
+            <FloralUrn className="h-auto w-full md:drop-shadow-[0_18px_30px_rgba(80,30,10,0.35)]" seed={3} animate={animate} />
+            <Diya className="absolute bottom-[2%] right-[-38%] hidden w-[44%] md:block" animate={animateBig} seed={4} />
+          </ArtLayer>
+          <ArtLayer
+            image={urnRightImage}
+            className="absolute bottom-[-2svh] right-[-6vw] w-[clamp(120px,22vw,340px)] sm:right-[1vw] short:w-[17vw]"
+            imageClassName={`h-auto w-full ${artwork.urnRight ? '' : '-scale-x-100'}`}
+            style={{ x: urnRightX, y: urnY, scale: urnScale, transformOrigin: '100% 100%' }}
+          >
+            <FloralUrn className="h-auto w-full -scale-x-100 md:drop-shadow-[0_18px_30px_rgba(80,30,10,0.35)]" seed={8} animate={animate} />
+            <Diya className="absolute bottom-[2%] left-[-38%] hidden w-[44%] md:block" animate={animateBig} seed={9} />
+          </ArtLayer>
+        </div>
 
-        {/* 7 · Toran garland framing the top edge */}
-        <ArtLayer
-          image={artwork.toran}
-          className="absolute inset-x-0 top-0 z-10 h-[clamp(84px,12.5vw,170px)]"
-          imageClassName="h-full w-full object-cover object-top"
-          style={{ y: toranY }}
-        >
-          <Toran className="h-full w-full" shadow="md:drop-shadow-[0_6px_10px_rgba(80,30,10,0.25)]" animate={animate} />
-        </ArtLayer>
+        {/* 7 · Toran garland framing the top edge (a little wider than the screen, for the drift) */}
+        <div className="hero-depth pointer-events-none absolute inset-x-[-12px] top-0 z-10" data-depth="6">
+          <ArtLayer
+            image={artwork.toran}
+            className="absolute inset-x-0 top-0 h-[clamp(84px,11vw,152px)] short:h-[68px]"
+            imageClassName="h-full w-full object-cover object-top"
+            style={{ y: toranY }}
+          >
+            <Toran className="h-full w-full" shadow="md:drop-shadow-[0_6px_10px_rgba(80,30,10,0.3)]" animate={animate} />
+          </ArtLayer>
+        </div>
 
         {animate && (
           <motion.div className="absolute inset-0 z-10" style={{ opacity: petalOpacity }}>
-            <PetalShower count={small ? 8 : 16} />
+            <PetalShower count={small ? 5 : 10} />
           </motion.div>
         )}
 
         {/* Typography overlay */}
-        <HeroTitle wedding={wedding} style={{ opacity: titleOpacity, y: titleY, scale: titleScale }} />
+        <HeroTitle wedding={wedding} animate={animate} style={{ opacity: titleOpacity, y: titleY, scale: titleScale }} />
 
         {/* The full cue stays laid out (hidden) as the measure for the check above */}
-        <ScrollIndicator style={{ opacity: cueOpacity, visibility: cueMode === 'full' ? undefined : 'hidden' }} onClick={enter} />
+        <ScrollIndicator tone="dark" style={{ opacity: cueOpacity, visibility: cueMode === 'full' ? undefined : 'hidden' }} onClick={enter} />
         {cueMode === 'compact' && <ScrollIndicator compact style={{ opacity: cueOpacity }} onClick={enter} />}
 
         {/* Light pouring from the doorway, then fade to ivory */}

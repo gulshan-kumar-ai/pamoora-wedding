@@ -42,6 +42,16 @@ export default {
           DEFAULT: '#3B2416', // ink
           soft: '#5A3D2A',
         },
+        // The royal palette of the hero (palace entrance): burgundy names, antique-gold titles and
+        // rules, warm ivory panels, traditional red accents. `gold-deep` is the antique gold dark
+        // enough to read as small text on ivory.
+        royal: {
+          burgundy: '#571A1C',
+          gold: '#B89552',
+          'gold-deep': '#86672A',
+          ivory: '#F4E8D0',
+          red: '#8E3025',
+        },
       },
       fontFamily: {
         // Noto Naskh Arabic draws the Urdu and Sindhi letters; Latin text keeps the first font

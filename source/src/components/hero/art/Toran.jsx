@@ -16,23 +16,33 @@ const pick = (kinds) => kinds[Math.floor(rnd() * kinds.length)];
 const BACK_TIER = NODES.slice(0, -1).flatMap((x0) =>
   Array.from({ length: 15 }, (_, k) => {
     const t = (k + 0.5) / 15;
-    return { x: x0 + t * SWAG, y: 15 + Math.sin(t * Math.PI) * 98, r: 7.6 + rnd() * 0.9, kind: pick(['gold', 'gold', 'orange']), turn: rnd() * 360 };
+    return { x: x0 + t * SWAG, y: 15 + Math.sin(t * Math.PI) * 98, r: 7 + rnd() * 1.8, kind: pick(['gold', 'gold', 'orange']), turn: rnd() * 360 };
   }),
 );
 const FRONT_TIER = NODES.slice(0, -1).flatMap((x0) =>
   Array.from({ length: 17 }, (_, k) => {
     const t = k / 16;
-    return { x: x0 + t * SWAG, y: 12 + Math.sin(t * Math.PI) * 72, r: 9 + rnd() * 1.1, kind: pick(['orange', 'orange', 'saffron', 'gold']), turn: rnd() * 360 };
+    // Fuller at the bottom of each swag, slimmer where it rises to the cord
+    const swell = 0.9 + Math.sin(t * Math.PI) * 0.16;
+    return { x: x0 + t * SWAG, y: 12 + Math.sin(t * Math.PI) * 72, r: (8.4 + rnd() * 1.6) * swell, kind: pick(['orange', 'orange', 'saffron', 'gold']), turn: rnd() * 360 };
   }),
 );
-// Hanging strands, each with its own slow swing, out of step with its neighbours
-const STRANDS = NODES.map((x) => ({
-  x,
-  flowers: Array.from({ length: 8 }, (_, k) => ({ y: 20 + k * 15, r: 7.7 + rnd() * 0.7, kind: pick(['gold', 'orange', 'saffron']), turn: rnd() * 360 })),
-  dur: 6.6 + rnd() * 3,
-  delay: -rnd() * 9,
-  amp: 1.3 + rnd() * 0.6,
-}));
+// Hanging strands, each with its own slow swing, out of step with its neighbours. Long and short in
+// turn (short either side of the centre, which leaves the middle of the screen open), each tapering
+// a little towards its bell, with a gold bead at every other joint.
+const STRAND_LENGTHS = [8, 6, 8, 6, 6, 8, 6, 8];
+const STRANDS = NODES.map((x, i) => {
+  const n = STRAND_LENGTHS[i];
+  return {
+    x,
+    flowers: Array.from({ length: n }, (_, k) => ({ y: 20 + k * 15, r: 8.5 - k * 0.2 + rnd() * 0.6, kind: pick(['gold', 'orange', 'saffron']), turn: rnd() * 360 })),
+    beads: Array.from({ length: Math.floor((n - 1) / 2) }, (_, k) => 20 + (2 * k + 1) * 15 + 7.5),
+    bell: 20 + (n - 1) * 15 + 8,
+    dur: 6.6 + rnd() * 3,
+    delay: -rnd() * 9,
+    amp: 1.1 + rnd() * 0.5,
+  };
+});
 const LEAVES = Array.from({ length: 31 }, (_, i) => ({ x: i * 48, len: 46 + rnd() * 10, tilt: (i % 2 ? 1 : -1) * (4 + rnd() * 5) }));
 
 /**
@@ -91,7 +101,7 @@ export default function Toran({ className = '', shadow = '', animate = true }) {
           <GoldGradient id={`${id}-s-brass`} />
           <MarigoldDefs id={`${id}-s`} />
         </defs>
-        {STRANDS.map(({ x, flowers, dur, delay, amp }) => (
+        {STRANDS.map(({ x, flowers, beads, bell, dur, delay, amp }) => (
           <g
             key={x}
             className={animate ? 'amb amb-sway' : undefined}
@@ -108,7 +118,10 @@ export default function Toran({ className = '', shadow = '', animate = true }) {
           >
             <circle cx={x} cy="11" r="3" fill={`url(#${id}-s-brass)`} />
             {flowers.map((f, k) => bloom(`${id}-s`, { ...f, x, key: k }))}
-            <BrassBell x={x} y={133} s={0.95} gold={`${id}-s-brass`} />
+            {beads.map((y) => (
+              <circle key={y} cx={x} cy={y} r="2.1" fill={`url(#${id}-s-brass)`} stroke="#7A5A12" strokeOpacity="0.5" strokeWidth="0.5" />
+            ))}
+            <BrassBell x={x} y={bell} s={0.95} gold={`${id}-s-brass`} />
           </g>
         ))}
       </svg>

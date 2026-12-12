@@ -645,6 +645,111 @@ html.lenis body {
       0 0 2px rgba(253, 248, 240, 0.9);
   }
 
+  /* ─── The hero: a royal palace entrance ─── */
+
+  /* Lamplight on the words: a warm, close glow (not a white wash) that lifts the names off the stone */
+  .royal-halo {
+    text-shadow:
+      0 0 1px rgba(255, 249, 236, 0.95),
+      0 0 10px rgba(255, 243, 222, 0.85),
+      0 0 26px rgba(255, 233, 196, 0.55);
+  }
+
+  /* Antique gold leaf for the title, deep enough at its edges to read on warm stone */
+  .royal-foil {
+    background:
+      linear-gradient(100deg, transparent 38%, rgba(255, 244, 205, 0.95) 50%, transparent 62%) no-repeat,
+      linear-gradient(180deg, #a5823c 0%, #8a6a2a 46%, #6e5020 54%, #94733a 100%);
+    background-size: 300% 100%, 100% 100%;
+    background-position: 160% 0, 0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* A soft pool of light behind a line of gold-leaf type (which can carry no text-shadow of its own),
+     so it reads cleanly wherever the palace's carving falls behind it */
+  .royal-backlight {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .royal-backlight::before {
+    content: '';
+    position: absolute;
+    inset: -0.9em -1.4em;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgba(255, 246, 228, 0.82), rgba(255, 242, 220, 0.5) 55%, rgba(255, 240, 214, 0));
+  }
+
+  /* Once the words have risen, one slow gleam of light across the gold (and none with reduced motion) */
+  .royal-foil-gleam {
+    animation: royal-gleam 3.2s cubic-bezier(0.45, 0, 0.25, 1) 1.6s both;
+  }
+
+  /* The small ivory-and-gold panel with the dates and places: card stock with a gilded double rule */
+  .royal-panel {
+    border: 1px solid rgba(184, 149, 82, 0.78);
+    border-radius: 6px;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(255, 252, 244, 0.6), transparent 70%),
+      linear-gradient(180deg, rgba(252, 246, 233, 0.93) 0%, rgba(244, 232, 208, 0.9) 100%);
+    box-shadow:
+      inset 0 0 0 3px rgba(252, 246, 233, 0.85),
+      inset 0 0 0 4px rgba(184, 149, 82, 0.42),
+      0 1px 0 rgba(255, 250, 238, 0.7),
+      0 12px 30px -14px rgba(87, 26, 28, 0.45),
+      0 3px 10px -2px rgba(87, 26, 28, 0.14);
+  }
+
+  /* The golden light around the title, breathing very slowly */
+  .royal-title-glow {
+    background:
+      radial-gradient(ellipse 48% 44% at 50% 50%, rgba(255, 246, 226, 0.3) 0%, rgba(255, 240, 212, 0.16) 48%, rgba(255, 236, 200, 0) 100%),
+      radial-gradient(ellipse 62% 56% at 50% 52%, rgba(246, 206, 138, 0.18) 0%, rgba(246, 206, 138, 0) 100%);
+  }
+
+  /* Under a mouse, each layer of the palace drifts against the pointer by its depth (HeroScene sets
+     the transforms); here they are eased, and kept on the GPU. Phones never move them. */
+  @media (hover: hover) and (pointer: fine) {
+    .hero-depth {
+      transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+  }
+
+  /* A slow band of evening light passing over the palace stone */
+  .hero-sheen {
+    background: linear-gradient(
+      102deg,
+      transparent 30%,
+      rgba(255, 214, 150, 0.32) 44%,
+      rgba(255, 236, 196, 0.5) 50%,
+      rgba(255, 214, 150, 0.32) 56%,
+      transparent 70%
+    );
+    mix-blend-mode: soft-light;
+  }
+}
+
+@keyframes royal-gleam {
+  from {
+    background-position: 160% 0, 0 0;
+  }
+  to {
+    background-position: -60% 0, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royal-foil-gleam {
+    animation: none;
+  }
+}
+
+@layer components {
+
   /* The ceremony cards (EventsSection): burgundy with a faint gold jaali, an antique-gold frame
      (set on the element) and, under a mouse, a warm gold glow and one slow sheen across the card. */
   .event-card {
@@ -962,6 +1067,32 @@ svg .amb {
   }
   to {
     transform: translateX(185%);
+  }
+}
+/* Hero: evening light drifting slowly across the palace, and back */
+.amb-sheen {
+  animation-name: amb-sheen;
+  animation-direction: alternate;
+}
+@keyframes amb-sheen {
+  from {
+    transform: translate3d(-38%, 0, 0);
+  }
+  to {
+    transform: translate3d(38%, 0, 0);
+  }
+}
+/* Hero: the light around the title breathing, barely */
+.amb-breathe {
+  animation-name: amb-breathe;
+}
+@keyframes amb-breathe {
+  0%,
+  100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 1;
   }
 }
 /* The small "scroll" arrow nudging downwards */
