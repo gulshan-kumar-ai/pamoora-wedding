@@ -20,18 +20,20 @@ function socialMeta(mode) {
   const site = (env.VITE_SITE_URL || wedding.siteUrl || '').replace(/\/+$/, '');
   const [a, b] = wedding.couples;
   const names = `${a.groom} & ${a.bride} · ${b.groom} & ${b.bride}`;
-  const title = `${wedding.subtitle} · ${names}`;
+  // The bold first line of a link preview: what the link is, and whose
+  const title = `Wedding Invitation · ${a.groom} & ${a.bride} and ${b.groom} & ${b.bride}`;
   // "… the weddings of twin brothers: Grouve & Payal — 19 January 2027 · Mithi; Gulshan & Prena — 31 January
   // 2027 · Karachi. Celebrations begin 16 January · Kunri, Sindh."
   const days = weddingDays(wedding).map(weddingDayLine).join('; ');
-  const description = `With the blessings of Lord Ganesha, you are warmly invited to the weddings of twin brothers: ${days}. ${wedding.startLine}.`;
-  const image = `${site}/og-image.jpg`;
+  const description = `You are warmly invited to the weddings of twin brothers: ${days}. ${wedding.startLine}.`;
+  // Drawn by scripts/make-share-cards.mjs (npm run share-cards)
+  const image = `${site}/share-card.jpg`;
 
   const tags = [
     `<title>${esc(title)} · ${esc(wedding.location)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="${esc(wedding.subtitle)}" />`,
+    `<meta property="og:site_name" content="Pamoora Wedding" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     site && `<meta property="og:url" content="${esc(site)}/" />`,
@@ -40,7 +42,7 @@ function socialMeta(mode) {
     `<meta property="og:image:type" content="image/jpeg" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${esc(`${names}, ${wedding.location}`)}" />`,
+    `<meta property="og:image:alt" content="${esc(`Wedding invitation: ${names}, ${wedding.location}`)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(title)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,

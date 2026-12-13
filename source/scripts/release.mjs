@@ -26,7 +26,7 @@ const kb = Math.round(statSync(built).size / 1024);
 for (const name of ['index.html', 'Wedding Invitation.html']) copyFileSync(built, to(name));
 
 const art = (dir) => (existsSync(from(`public/${dir}`)) ? readdirSync(from(`public/${dir}`)).filter((f) => !f.endsWith('.txt')).map((f) => `${dir}/${f}`) : []);
-const assets = [...art('art/events'), ...art('art/village'), ...art('photos'), ...art('rk-invite'), 'audio/ambient.mp3', 'sw.js', 'manifest.webmanifest', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.jpg'];
+const assets = [...art('art/events'), ...art('art/village'), ...art('photos'), ...art('rk-invite'), 'audio/ambient.mp3', 'sw.js', 'manifest.webmanifest', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.jpg', 'share-card.jpg'];
 const copied = [];
 for (const file of assets) {
   if (!existsSync(from(`public/${file}`))) continue;
@@ -61,9 +61,9 @@ writeFileSync(
     <title>Wedding Invitation</title>
     <link rel="canonical" href="${site}/${RK_DIR}/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Grouve &amp; Payal and Gulshan &amp; Prena – Wedding Invitation" />
+    <meta property="og:title" content="Wedding Invitation · Grouve &amp; Payal and Gulshan &amp; Prena" />
     <meta property="og:url" content="${site}/${RK_DIR}/" />
-    <meta property="og:image" content="${site}/${RK_DIR}/rk-share.jpg" />
+    <meta property="og:image" content="${site}/${RK_DIR}/rk-share-card.jpg" />
     <meta name="robots" content="noindex" />
     <meta http-equiv="refresh" content="0; url=../${RK_DIR}/" />
     <script>location.replace('../${RK_DIR}/' + location.search + location.hash);</script>
