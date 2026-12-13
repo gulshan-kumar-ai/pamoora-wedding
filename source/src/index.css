@@ -1983,3 +1983,22 @@ html[dir='rtl'] .album-label {
     min-height: 540px;
   }
 }
+
+/* The village's "drag to turn" arrows, nudging side to side */
+.village-nudge {
+  animation: village-nudge 1.8s ease-in-out infinite;
+}
+@keyframes village-nudge {
+  0%,
+  100% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .village-nudge {
+    animation: none;
+  }
+}

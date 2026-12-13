@@ -66,7 +66,7 @@ export const strings = {
     hosting: 'Hosting', findingWay: 'Finding your way', directions: 'Get Directions', openMaps: 'Open in Maps',
     directionsTba: 'Directions to be announced', mapTba: 'Map pin to be announced',
     locationsAria: 'Wedding locations', mapOf: 'Map showing {name}',
-    copyAddress: 'Copy address', addressCopied: 'Address copied', shareLocation: 'Share location', eventsHere: '{n} celebrations',
+    dragToTurn: 'Drag to turn the chowk', copyAddress: 'Copy address', addressCopied: 'Address copied', shareLocation: 'Share location', eventsHere: '{n} celebrations',
 
     happeningNow: 'Happening now', nextUp: 'Next up', inNDays: 'in {n} days', dayN: 'Day {n}',
     baraatRoutesTitle: 'The Two Baraats', baraatRoutesSubtitle: 'Two Journeys, One Beginning',
@@ -181,7 +181,7 @@ export const strings = {
     hosting: 'میزبانی', findingWay: 'راستے کی رہنمائی', directions: 'راستہ دیکھیں', openMaps: 'نقشے میں کھولیں',
     directionsTba: 'راستے کی تفصیل کا اعلان بعد میں ہو گا', mapTba: 'نقشے کا پن بعد میں دیا جائے گا',
     locationsAria: 'شادی کے مقامات', mapOf: '{name} کا نقشہ',
-    copyAddress: 'پتہ کاپی کریں', addressCopied: 'پتہ کاپی ہو گیا', shareLocation: 'مقام شیئر کریں', eventsHere: '{n} تقریبات',
+    dragToTurn: 'چوک کو گھمانے کے لیے کھینچیں', copyAddress: 'پتہ کاپی کریں', addressCopied: 'پتہ کاپی ہو گیا', shareLocation: 'مقام شیئر کریں', eventsHere: '{n} تقریبات',
 
     happeningNow: 'آج کی تقریب', nextUp: 'اگلی تقریب', inNDays: '{n} دن میں', dayN: 'دن {n}',
     baraatRoutesTitle: 'دو باراتیں', baraatRoutesSubtitle: 'دو سفر، ایک آغاز',
@@ -296,7 +296,7 @@ export const strings = {
     hosting: 'ميزباني', findingWay: 'رستي جي رهنمائي', directions: 'رستو ڏسو', openMaps: 'نقشي ۾ کوليو',
     directionsTba: 'رستي جي تفصيل جو اعلان پوءِ ٿيندو', mapTba: 'نقشي جو پن پوءِ ڏنو ويندو',
     locationsAria: 'شاديءَ جا هنڌ', mapOf: '{name} جو نقشو',
-    copyAddress: 'پتو ڪاپي ڪريو', addressCopied: 'پتو ڪاپي ٿي ويو', shareLocation: 'هنڌ شيئر ڪريو', eventsHere: '{n} تقريبون',
+    dragToTurn: 'چوڪ کي گهمائڻ لاءِ ڇڪيو', copyAddress: 'پتو ڪاپي ڪريو', addressCopied: 'پتو ڪاپي ٿي ويو', shareLocation: 'هنڌ شيئر ڪريو', eventsHere: '{n} تقريبون',
 
     happeningNow: 'اڄ جي تقريب', nextUp: 'اڳين تقريب', inNDays: '{n} ڏينهن ۾', dayN: 'ڏينهن {n}',
     baraatRoutesTitle: 'ٻه ڄڃون', baraatRoutesSubtitle: 'ٻه سفر، هڪ شروعات',
