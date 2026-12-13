@@ -413,7 +413,7 @@ export const wedding = {
     // With neither set, the reply opens in WhatsApp and the guest picks who to send
     // it to (usually whoever sent them the invitation), so it still reaches you.
     endpoint: null, // TODO: paste the Apps Script web-app URL here
-    whatsapp: '923328209460', // the family contact in guide.hospitality.coordinators (+92 332 8209460)
+    whatsapp: '923003300546', // the family contact in guide.hospitality.coordinators (+92 300 3300546)
     // With an endpoint, also count how often the invitation is opened (Summary and Visits tabs)
     countVisits: true,
     maxGuests: 10,
@@ -451,7 +451,7 @@ export const wedding = {
       // Use full international numbers (+92 …), so the Call and WhatsApp buttons work from abroad too.
       // To add another contact, add a line here and its translated role in wedding.i18n.js (same position).
       coordinators: [
-        { name: 'Prem U. Pamoora', role: 'Family contact · travel, stays and any help', phone: '+92 332 8209460' },
+        { name: 'Prem U. Pamoora', role: 'Family contact · travel, stays and any help', phone: '+92 300 3300546' },
       ],
     },
   },

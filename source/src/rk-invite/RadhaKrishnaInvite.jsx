@@ -76,7 +76,7 @@ export const RK_CONFIG = {
   rsvp: {
     // A WhatsApp number in international format, or a form link (e.g. 'https://forms.gle/...').
     // Set to '' to hide the RSVP button.
-    link: '+92 332 8209460', // Prem U. Pamoora
+    link: '+92 300 3300546', // Prem U. Pamoora
     note: 'Kindly respond by 31 December 2026',
   },
 
