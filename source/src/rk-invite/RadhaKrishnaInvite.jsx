@@ -1,7 +1,7 @@
 /**
  * ─────────────────────────────────────────────────────────────
  *  RADHA-KRISHNA INVITATION: a card of its own, separate from the main card, on its
- *  own page and link: rk-invite/ (the page is rk-invite/index.html, beside src/).
+ *  own page and link: invitation/ (built from rk-invite/index.html, beside src; see scripts/release.mjs).
  *  Every name, date and place it shows comes from RK_CONFIG (just below), which
  *  holds the same details as the main card. Edit them here.
  *  Pictures and music go in public/rk-invite/ (see README.txt there).
@@ -85,7 +85,7 @@ export const RK_CONFIG = {
   // button works the address out by itself; `url` is used when the card is opened from a file on disk.
   // If the site moves to another address, change it here and the addresses in rk-invite/index.html.
   share: {
-    url: 'https://gulshan-kumar-ai.github.io/wed/rk-invite/',
+    url: 'https://gulshan-kumar-ai.github.io/wed/invitation/',
   },
 
   // The files in public/rk-invite/. They sit in the same folder as this card's page, so their

@@ -31,7 +31,7 @@ kind; aim for under about 200 KB each, about 900 pixels wide for rk-cover
 and 800 for the others.
 
 The card's own page and link
-  This card is separate from the main card: it has its own page, .../rk-invite/
+  This card is separate from the main card: it has its own page, .../invitation/
   (what the Share button sends). `npm run release` builds the page from
   rk-invite/index.html (beside src/) and puts it in this folder's published
   copy, next to these files. WhatsApp shows its preview: the names and
