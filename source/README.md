@@ -10,7 +10,7 @@ npm run build    # production build in dist/
 
 ## Publish
 
-The live site (https://gulshan-kumar-ai.github.io/wed/) is GitHub Pages serving the single-file card
+The live site (https://gulshan-kumar-ai.github.io/pamoora-wedding/) is GitHub Pages serving the single-file card
 in the repository root. After any change:
 
 ```bash
@@ -261,7 +261,7 @@ until the guest has replied on that device.
 ## Sharing on WhatsApp
 
 1. `siteUrl` in `wedding.js` is the address where the card is published
-   (`https://gulshan-kumar-ai.github.io/wed`). WhatsApp only shows the thumbnail when the image URL
+   (`https://gulshan-kumar-ai.github.io/pamoora-wedding`). WhatsApp only shows the thumbnail when the image URL
    is absolute, so keep it up to date if the card moves (a `VITE_SITE_URL` variable overrides it).
 2. After changing names or dates, run `npm run og` to regenerate `public/og-image.jpg` (the
    1200 × 630 preview) from the hero scene, copy it to the repository root, then publish (below).

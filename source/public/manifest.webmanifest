@@ -1,10 +1,10 @@
 {
-  "id": "/wed/",
+  "id": "/pamoora-wedding/",
   "name": "A Double Royal Union",
   "short_name": "Pamoora Wedding",
   "description": "Wedding invitation for Grouve & Payal and Gulshan & Prena",
-  "start_url": "/wed/",
-  "scope": "/wed/",
+  "start_url": "/pamoora-wedding/",
+  "scope": "/pamoora-wedding/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#FDF8F0",

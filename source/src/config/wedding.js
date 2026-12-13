@@ -479,5 +479,5 @@ export const wedding = {
   // the preview picture, and the Share button uses it when the card is opened from a
   // file on your computer. Title and description are generated from this file at
   // build time (vite.config.js). A VITE_SITE_URL environment variable overrides it.
-  siteUrl: 'https://gulshan-kumar-ai.github.io/wed',
+  siteUrl: 'https://gulshan-kumar-ai.github.io/pamoora-wedding',
 };

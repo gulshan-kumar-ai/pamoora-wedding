@@ -85,7 +85,7 @@ export const RK_CONFIG = {
   // button works the address out by itself; `url` is used when the card is opened from a file on disk.
   // If the site moves to another address, change it here and the addresses in rk-invite/index.html.
   share: {
-    url: 'https://gulshan-kumar-ai.github.io/wed/invitation/',
+    url: 'https://gulshan-kumar-ai.github.io/pamoora-wedding/invitation/',
   },
 
   // The files in public/rk-invite/. They sit in the same folder as this card's page, so their

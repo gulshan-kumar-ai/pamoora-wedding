@@ -2,7 +2,7 @@
 ==========================
 
 THE CARD ONLINE
-  https://gulshan-kumar-ai.github.io/wed/
+  https://gulshan-kumar-ai.github.io/pamoora-wedding/
   To view it offline, double-click "Wedding Invitation.html" (Chrome or
   Edge recommended), tap "Open the Invitation" and scroll down. An internet
   connection is needed for the fonts and the Google Maps.
@@ -15,7 +15,7 @@ LANGUAGES
 
 PERSONAL LINKS
   Add the guest's name (and party size) to the link to greet them by name:
-    https://gulshan-kumar-ai.github.io/wed/?to=Sharma+Family&n=4
+    https://gulshan-kumar-ai.github.io/pamoora-wedding/?to=Sharma+Family&n=4
   "Dear Sharma Family" appears on the doors and their RSVP is filled in.
 
 GOOGLE SHEET: RSVPs AND VISITS

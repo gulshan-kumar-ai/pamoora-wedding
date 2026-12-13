@@ -1,9 +1,9 @@
 /**
  * Publishes the builds to the repository root, where GitHub Pages serves them:
- *   index.html                 the main card, https://gulshan-kumar-ai.github.io/wed/
+ *   index.html                 the main card, https://gulshan-kumar-ai.github.io/pamoora-wedding/
  *   Wedding Invitation.html    the same card, to open with a double-click
  *   invitation/index.html      the Radha-Krishna card, a separate card on its own page,
- *                              https://gulshan-kumar-ai.github.io/wed/invitation/
+ *                              https://gulshan-kumar-ai.github.io/pamoora-wedding/invitation/
  *                              (its files are in public/rk-invite/; the page is built from rk-invite/index.html)
  *   rk-invite/index.html       its first address, kept for links already sent: forwards to invitation/
  *   art/village/chowk3d.js     the village page's 3D Om Chowk (vite build --mode chowk3d)
@@ -15,7 +15,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSy
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// The Radha-Krishna card's published folder (its link: …/wed/invitation/). If you change it, change
+// The Radha-Krishna card's published folder (its link: …/pamoora-wedding/invitation/). If you change it, change
 // the addresses in rk-invite/index.html and share.url in src/rk-invite/RadhaKrishnaInvite.jsx too.
 const RK_DIR = 'invitation';
 const from = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
@@ -48,7 +48,7 @@ mkdirSync(to(RK_DIR), { recursive: true });
 copyFileSync(rkBuilt, to(`${RK_DIR}/index.html`));
 // The card's first address, …/rk-invite/, in links already sent: a page that forwards to the new one
 // (keeping any ?query and #part), with the same preview for apps that read it.
-const site = 'https://gulshan-kumar-ai.github.io/wed';
+const site = 'https://gulshan-kumar-ai.github.io/pamoora-wedding';
 mkdirSync(to('rk-invite'), { recursive: true });
 writeFileSync(
   to('rk-invite/index.html'),
