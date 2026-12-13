@@ -1,13 +1,10 @@
 import { motion } from 'framer-motion';
 import { useLanguage } from '../../i18n';
 import SectionHeading from '../ui/SectionHeading';
-import Tilt3D from '../ui/Tilt3D';
-import { MOTIFS } from '../ui/MotifIcons';
 import { mehrabPath } from '../layout/mehrab';
 import CalendarMenu from './CalendarMenu';
 import {
   eventDateParts,
-  formatDayRange,
   formatEventDay,
   formatEventShortDay,
   formatTime,
@@ -16,10 +13,10 @@ import {
   toEpochMs,
 } from './calendar';
 
-/* ─── The ceremonies as a set of small burgundy invitation cards ───
-   Every card shows its ceremony, day, time and venue at a glance; the date sits in a little
-   gold mehrab arch. On a desktop a card lifts, tilts a touch and its gold frame brightens under
-   the mouse. On phones the cards stack. */
+/* ─── The schedule, day by day ───
+   One burgundy panel per day: the date in a little gold mehrab arch, "Day 1", the date and where the
+   day takes place, then that day's ceremonies down a gold timeline, each with its time, venue and dress
+   code. One column on phones; two side by side from tablets up (a last odd day sits in the middle). */
 
 // A small colour chip per colour of the ceremony's dress code
 const DRESS_CHIPS = {
@@ -173,7 +170,6 @@ const isTimed = (event) => !!(event.start && event.end);
 /** The details a calendar app needs for one ceremony, in the guest's language. */
 function toCalendarEvent(event, venue, { t, language, timeZone, confirmed }) {
   const muhurat = muhuratText(event, timeZone, language);
-  const timed = isTimed(event);
   return {
     id: event.id,
     title: event.title,
@@ -181,7 +177,8 @@ function toCalendarEvent(event, venue, { t, language, timeZone, confirmed }) {
     // entry starts then and has no end yet (none is made up); with no time at all, an all-day entry.
     ...(event.start ? { start: event.start, end: event.end } : { date: event.date }),
     location: venue ? `${venue.name ?? t('venueTba')}${t('comma')}${venue.address}` : '',
-    tentative: !confirmed || !timed,
+    // A start time without an end is still a confirmed time (the calendar entry starts then)
+    tentative: !confirmed || !event.start,
     details: [
       event.description,
       event.hostedBy && t('calHosted', { v: event.hostedBy }),
@@ -196,111 +193,65 @@ function toCalendarEvent(event, venue, { t, language, timeZone, confirmed }) {
   };
 }
 
-function EventCard({ event, venue, timeZone, index, confirmed, flag }) {
+/** One ceremony on the day's timeline: its time, a gold diamond on the line, and what, where and what to wear. */
+function EventRow({ event, venue, timeZone, confirmed, flag, last }) {
   const { t, language } = useLanguage();
-  const Icon = MOTIFS[event.motif] ?? MOTIFS.lotus;
   const muhurat = muhuratText(event, timeZone, language);
-  // One time ("Departs Kunri"), or "Time to be announced" until it is known
-  const at = (iso) =>
-    iso ? (
-      <>
-        {formatTime(iso, timeZone, language)}
-        {!confirmed && <ProvisionalTag />}
-      </>
-    ) : (
-      t('timeTba')
-    );
+  const time = event.start
+    ? isTimed(event) && !event.route
+      ? formatTimeRange(event.start, event.end, timeZone, language)
+      : formatTime(event.start, timeZone, language)
+    : t('timeTba');
+  // The venue's name: its town is in the day's heading
+  const place = venue ? venue.name ?? `${t('venueTba')}${t('comma')}${venue.town ?? t('kunri')}` : '';
 
   return (
-    <article
-      className={`event-card group relative flex h-full gap-4 rounded-[14px] border px-4 py-3.5 pe-5 transition-[transform,box-shadow,border-color] duration-500 ease-out motion-reduce:transition-none sm:p-5 sm:pe-6 md:hover:-translate-y-1.5 ${
-        flag ? 'border-gold-light' : 'border-gold/70 md:hover:border-gold-light'
-      }`}
-    >
-      {/* The inner frame and its corner flourishes */}
-      <span aria-hidden="true" className="pointer-events-none absolute inset-[5px] rounded-[10px] border border-gold/30 transition-colors duration-500 group-hover:border-gold/55" />
-      <Corner className="start-[3px] top-[3px] rtl:-scale-x-100" />
-      <Corner className="end-[3px] top-[3px] -scale-x-100 rtl:scale-x-100" />
-      <Corner className="bottom-[3px] start-[3px] -scale-y-100 rtl:-scale-100" />
-      <Corner className="bottom-[3px] end-[3px] -scale-100 rtl:-scale-y-100" />
+    <li id={`event-${event.id}`} className="grid scroll-mt-28 grid-cols-[4.5rem_1.5rem_minmax(0,1fr)] sm:grid-cols-[5.25rem_1.75rem_minmax(0,1fr)]">
+      {/* The time, level with the name */}
+      <p className="pt-[0.2rem] text-end font-sans text-[13px] font-semibold leading-tight tabular-nums text-gold-light sm:text-[14px]">
+        <span className="sr-only">{t('time')}: </span>
+        {time}
+      </p>
 
-      {flag && (
-        <span className="absolute -top-[11px] end-6 z-10 inline-flex items-center gap-1.5 rounded-full border border-gold-light bg-gradient-to-b from-gold-pale to-gold-light px-2.5 py-[3px] font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-crimson-dark rtl:text-[11.5px] shadow-[0_4px_10px_rgba(42,15,20,0.35)]">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sindoor" aria-hidden="true" />
-          {flag}
-        </span>
-      )}
+      {/* The timeline: a gold diamond, and the line running on to the next ceremony */}
+      <span aria-hidden="true" className="relative flex justify-center">
+        {!last && <span className="absolute bottom-0 top-[0.95rem] w-px bg-gradient-to-b from-gold/70 to-gold/25" />}
+        <span className="relative mt-[0.42rem] h-[9px] w-[9px] rotate-45 border border-gold-light bg-gold/70 shadow-[0_0_0_3px_rgba(98,16,42,0.95),0_0_10px_rgba(226,202,130,0.45)]" />
+      </span>
 
-      <DateBadge iso={dayOf(event)} timeZone={timeZone} language={language} />
-
-      <div className="relative flex min-w-0 flex-1 flex-col">
-        <div className="flex items-center justify-between gap-2">
-          <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-gold/90 rtl:text-[12px]">
-            {t('ceremony')} {String(index + 1).padStart(2, '0')}
-          </p>
-          <Icon className="-my-1 h-6 w-6 shrink-0 opacity-90" />
-        </div>
-
-        <h4 className="mt-1 text-balance font-display text-[1.32rem] font-semibold leading-[1.15] text-gold-pale sm:text-[1.42rem]">
+      <div className={`min-w-0 ${last ? '' : 'pb-5 sm:pb-6'}`}>
+        {flag && (
+          <span className="mb-1 inline-flex items-center gap-1.5 rounded-full border border-gold-light bg-gradient-to-b from-gold-pale to-gold-light px-2 py-px font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-crimson-dark rtl:text-[11px]">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sindoor" aria-hidden="true" />
+            {flag}
+          </span>
+        )}
+        <h5 className="text-balance font-display text-[1.2rem] font-semibold leading-[1.15] text-gold-pale sm:text-[1.3rem]">
           {event.title}
           {event.subtitle && <span className="ms-1.5 font-normal italic text-gold-light/80">({event.subtitle})</span>}
-        </h4>
-
-        {/* A gold rule whose line draws itself out as the card arrives */}
-        <div aria-hidden="true" className="mb-2 mt-1.5 flex items-center gap-1.5 sm:mb-2.5 sm:mt-2">
-          <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
-          <motion.span
-            className="h-px w-24 origin-left bg-gradient-to-r from-gold via-gold/60 to-transparent rtl:origin-right rtl:bg-gradient-to-l"
-            initial={{ scaleX: 0.2 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.2, ease: EASE }}
-          />
-        </div>
-
-        <dl className="mt-auto flex flex-col gap-1 sm:gap-1.5">
-          {/* the full day for screen readers; the badge shows it to everyone else */}
-          <div className="sr-only">
-            <dt>{t('date')}</dt>
-            <dd>{formatEventDay(dayOf(event), timeZone, language)}</dd>
-          </div>
+          {event.start && !confirmed && <ProvisionalTag />}
+        </h5>
+        <dl className="mt-1.5 flex flex-col gap-1">
           {event.route ? (
-            // A procession: when it leaves and when it arrives, as a drive can take hours
+            // A procession: where it leaves from (at the time on the left) and when it arrives
             <>
-              <Detail icon="time" label={t('time')}>
-                {t('departs', { place: event.route.from })} · {at(event.start)}
-              </Detail>
               <Detail icon="venue" label={t('venue')}>
-                {t('arrives', { place: event.route.to })} · {at(event.end)}
+                {t('departs', { place: venue?.name ?? event.route.from })}
+              </Detail>
+              <Detail icon="time" label={t('route')}>
+                {t('arrives', { place: event.route.to })} · {event.end ? formatTime(event.end, timeZone, language) : t('timeTba')}
               </Detail>
             </>
           ) : (
-            <>
-              {/* For the Vivah the time is the shubh muhurat of the phere */}
-              <Detail icon="time" label={event.phere ? t('muhurat') : t('time')}>
-                {event.phere && `${t('phere')} · `}
-                {isTimed(event) ? (
-                  <>
-                    {formatTimeRange(event.start, event.end, timeZone, language)}
-                    {!confirmed && <ProvisionalTag />}
-                  </>
-                ) : (
-                  t('timeTba')
-                )}
+            place && (
+              <Detail icon="venue" label={t('venue')}>
+                {place}
               </Detail>
-              {venue && (
-                <Detail icon="venue" label={t('venue')}>
-                  {venue.name ?? t('venueTba')}
-                  {t('comma')}
-                  {venue.town ?? t('kunri')}
-                </Detail>
-              )}
-            </>
+            )
           )}
           {muhurat && (
             <Detail icon="time" label={t('muhurat')}>
               {t('phere')} · {muhurat}
-              {!confirmed && <ProvisionalTag />}
             </Detail>
           )}
           {event.hostedBy && (
@@ -316,6 +267,62 @@ function EventCard({ event, venue, timeZone, index, confirmed, flag }) {
           )}
         </dl>
       </div>
+    </li>
+  );
+}
+
+/** A day: its date badge and heading, where it takes place, and its ceremonies on a timeline. */
+function DayPanel({ day, venueById, timeZone, confirmed, pointer }) {
+  const { t, language } = useLanguage();
+  const arrow = language === 'en' ? '→' : '←';
+  // Where the day happens: its towns, a baraat as "Kunri → Mithi" (in place of its starting town)
+  const routes = day.items.filter(({ event }) => event.route).map(({ event }) => event.route);
+  const towns = [
+    ...new Set(
+      day.items
+        .map(({ event }) => (event.route ? `${event.route.from} ${arrow} ${event.route.to}` : venueById[event.venueId]?.town))
+        .filter(Boolean),
+    ),
+  ].filter((town) => !routes.some((r) => r.from === town));
+
+  return (
+    <article aria-labelledby={`events-day-${day.day}`} className="event-card relative h-full rounded-[16px] border border-gold/70 p-4 pb-5 sm:p-6">
+      {/* The inner frame and its corner flourishes */}
+      <span aria-hidden="true" className="pointer-events-none absolute inset-[5px] rounded-[12px] border border-gold/30" />
+      <Corner className="start-[3px] top-[3px] rtl:-scale-x-100" />
+      <Corner className="end-[3px] top-[3px] -scale-x-100 rtl:scale-x-100" />
+      <Corner className="bottom-[3px] start-[3px] -scale-y-100 rtl:-scale-100" />
+      <Corner className="bottom-[3px] end-[3px] -scale-100 rtl:-scale-y-100" />
+
+      <header className="relative flex items-center gap-4 border-b border-gold/30 pb-4 sm:gap-5">
+        <DateBadge iso={dayOf(day.items[0].event)} timeZone={timeZone} language={language} />
+        <div className="min-w-0">
+          <p className="font-caps text-[11px] font-bold tracking-[0.26em] text-gold rtl:font-sans rtl:text-[13px] rtl:tracking-normal">{t('dayN', { n: day.n })}</p>
+          <h4 id={`events-day-${day.day}`} className="mt-0.5 text-balance font-display text-[1.4rem] font-semibold leading-tight text-gold-pale sm:text-[1.55rem]">
+            {day.label}
+          </h4>
+          {towns.length > 0 && (
+            <p className="mt-1 flex items-start gap-1.5 font-sans text-[13px] font-medium text-ivory/75">
+              <DetailIcon kind="venue" />
+              <span>{towns.join(' · ')}</span>
+            </p>
+          )}
+        </div>
+      </header>
+
+      <ol className="relative mt-5" aria-labelledby={`events-day-${day.day}`}>
+        {day.items.map(({ event }, i) => (
+          <EventRow
+            key={event.id}
+            event={event}
+            venue={venueById[event.venueId]}
+            timeZone={timeZone}
+            confirmed={confirmed}
+            flag={pointer?.event.id === event.id ? pointer.text : ''}
+            last={i === day.items.length - 1}
+          />
+        ))}
+      </ol>
     </article>
   );
 }
@@ -340,12 +347,11 @@ function useTodayPointer(events, timeZone, t) {
 }
 
 /**
- * The ceremonies under their wedding (rsvp.weddings in wedding.js), "Grouve & Payal's wedding (16–19 Jan)"
- * and "Gulshan & Prena's wedding (30–31 Jan)": each wedding takes the ceremonies up to its last day.
- * They are numbered from the whole list, and one calendar button below adds them all.
+ * The ceremonies, day by day ("Day 1 · Sunday, 17 January 2027"), and one calendar button below
+ * that adds them all.
  */
 export default function EventsSection({ wedding }) {
-  const { events, venues, timeZone, timingsConfirmed, couples, rsvp } = wedding;
+  const { events, venues, timeZone, timingsConfirmed } = wedding;
   const { t, language } = useLanguage();
   const pointer = useTodayPointer(events, timeZone, t);
   const venueById = Object.fromEntries(venues.map((v) => [v.id, v]));
@@ -358,17 +364,18 @@ export default function EventsSection({ wedding }) {
     day: formatEventShortDay(dayOf(e), timeZone, language),
   }));
 
-  const groups = rsvp.weddings.map((w) => ({
-    id: w.id,
-    title: t('weddingOf', { couple: `${couples[w.couple].groom} & ${couples[w.couple].bride}`, dates: formatDayRange(w.from, w.to, language) }),
-    note: w.note || '',
-    items: [],
-  }));
+  // The ceremonies by day ("Day 1 · Sunday, 17 January 2027")
+  const days = [];
   events.forEach((event, index) => {
     const day = guestDate(dayOf(event), timeZone);
-    const group = groups.find((g, i) => day <= rsvp.weddings[i].to) ?? groups[groups.length - 1];
-    group.items.push({ event, index });
+    let d = days.find((x) => x.day === day);
+    if (!d) {
+      d = { day, label: formatEventDay(dayOf(event), timeZone, language), items: [] };
+      days.push(d);
+    }
+    d.items.push({ event, index });
   });
+  days.sort((x, y) => x.day.localeCompare(y.day)).forEach((d, i) => { d.n = i + 1; });
 
   return (
     <section id="events" className="relative bg-ivory px-5 py-14 sm:px-8 sm:py-20" aria-labelledby="events-heading">
@@ -405,49 +412,20 @@ export default function EventsSection({ wedding }) {
           </p>
         )}
 
-        {groups
-          .filter((g) => g.items.length)
-          .map((g) => (
-            <div key={g.id} className="mt-9 sm:mt-12">
-              <div className="mb-5 flex items-center justify-center gap-4 sm:mb-6">
-                <span aria-hidden="true" className="hidden h-px w-16 bg-gradient-to-l from-gold/80 to-transparent sm:block rtl:bg-gradient-to-r" />
-                <h3 id={`events-${g.id}`} className="text-balance text-center font-display text-[1.4rem] font-semibold leading-tight text-crimson sm:text-[1.7rem]">
-                  {g.title}
-                </h3>
-                <span aria-hidden="true" className="hidden h-px w-16 bg-gradient-to-r from-gold/80 to-transparent sm:block rtl:bg-gradient-to-l" />
-              </div>
-              {g.note && (
-                <p className="mx-auto -mt-3 mb-5 max-w-2xl text-balance text-center font-sans text-[14px] italic leading-relaxed text-charcoal/75 sm:-mt-4 sm:mb-6">
-                  {g.note}
-                </p>
-              )}
-              <ol aria-labelledby={`events-${g.id}`} className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-                {g.items.map(({ event, index }, i) => (
-                  <motion.li
-                    key={event.id}
-                    id={`event-${event.id}`}
-                    className="flex scroll-mt-24"
-                    // Cards rise into place as they come into view, a row at a time (never hidden while they do)
-                    initial={{ y: 22, scale: 0.985 }}
-                    whileInView={{ y: 0, scale: 1 }}
-                    viewport={{ once: true, amount: 0.35 }}
-                    transition={{ duration: 0.8, delay: (i % 3) * 0.08, ease: EASE }}
-                  >
-                    <Tilt3D className="h-full w-full" innerClassName="h-full" maxTilt={3} hoverOnly>
-                      <EventCard
-                        event={event}
-                        venue={venueById[event.venueId]}
-                        timeZone={timeZone}
-                        index={index}
-                        confirmed={confirmed}
-                        flag={pointer?.event.id === event.id ? pointer.text : ''}
-                      />
-                    </Tilt3D>
-                  </motion.li>
-                ))}
-              </ol>
-            </div>
+        <div className="mx-auto mt-9 grid max-w-5xl gap-5 sm:mt-12 md:grid-cols-2 md:gap-6 md:[&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:mx-auto md:[&>*:last-child:nth-child(odd)]:w-full md:[&>*:last-child:nth-child(odd)]:max-w-[calc(50%-0.75rem)]">
+          {days.map((d, i) => (
+            <motion.div
+              key={d.day}
+              // Each day rises into place as it comes into view (never hidden while it does)
+              initial={{ y: 22, scale: 0.985 }}
+              whileInView={{ y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.8, delay: (i % 2) * 0.08, ease: EASE }}
+            >
+              <DayPanel day={d} venueById={venueById} timeZone={timeZone} confirmed={confirmed} pointer={pointer} />
+            </motion.div>
           ))}
+        </div>
 
         <div className="mt-9 flex flex-col items-center gap-3 text-center sm:mt-12">
           <CalendarMenu

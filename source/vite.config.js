@@ -94,7 +94,7 @@ function suffixIds(markup, suffix) {
  * The opening doors written into the page, so the names and "Open the Invitation" show as soon as the
  * first part of the page arrives, before its script (about half a megabyte) has loaded:
  *  · the doors are drawn at build time (src/boot/staticGate.jsx) and put in #root: the doors and toran
- *    once, the words (the greeting card and "Skip") once per language;
+ *    once, the words (the greeting card) once per language;
  *  · src/boot/gate-boot.js, at the top of the page, shows the guest's language, greets them by name on
  *    a personal link, and keeps a tap until the page is ready to carry it out (OpeningGate);
  *  · the page's script moves to the end of <body>, so it no longer holds up the doors.
@@ -132,16 +132,8 @@ function staticGate() {
           })
           .join('');
       const base = gates.find((g) => g.code === 'en').html;
-      const [skipStart, skipEnd] = elementRange(base, 'data-gate-action="skip"', 'button');
       const [cardStart, cardEnd] = elementRange(base, 'data-gate-card=""', 'div');
-      if (!(skipEnd <= cardStart)) throw new Error('static gate: expected "Skip" before the greeting card');
-      const gate = (
-        base.slice(0, skipStart) +
-        copies('data-gate-action="skip"', 'button') +
-        base.slice(skipEnd, cardStart) +
-        copies('data-gate-card=""', 'div') +
-        base.slice(cardEnd)
-      )
+      const gate = (base.slice(0, cardStart) + copies('data-gate-card=""', 'div') + base.slice(cardEnd))
         .replace('<div role="dialog"', '<div data-static-gate="" role="dialog"')
         .replace('aria-labelledby="gate-title"', 'aria-labelledby="gate-title-en"');
 

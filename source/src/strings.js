@@ -13,7 +13,7 @@ export const strings = {
 
     gateDialog: 'Wedding invitation', gateDear: 'Dear', gateAnd: 'and',
     gateBefore: 'With immense joy, we invite you to celebrate the weddings of', gateAfter: '',
-    gateOpen: 'Open the Invitation', gateMusic: 'Opens with soft music', gateSilent: 'Open without music', gateSkip: 'Skip',
+    gateOpen: 'Open the Invitation', gateMusic: 'Opens with soft music', gateSilent: 'Open without music',
     gateEnter: 'Enter the Celebration',
 
     navLabel: 'Jump to', navInvite: 'Invite', navEvents: 'Events', navVenue: 'Venue', navRsvp: 'RSVP', navReplied: 'Replied',
@@ -67,7 +67,7 @@ export const strings = {
     directionsTba: 'Directions to be announced', mapTba: 'Map pin to be announced',
     locationsAria: 'Wedding locations', mapOf: 'Map showing {name}',
 
-    happeningNow: 'Happening now', nextUp: 'Next up', inNDays: 'in {n} days',
+    happeningNow: 'Happening now', nextUp: 'Next up', inNDays: 'in {n} days', dayN: 'Day {n}',
     baraatRoutesTitle: 'The Two Baraats', baraatRoutesSubtitle: 'Two Journeys, One Beginning',
     baraatRoutesIntro: 'From Kunri, two wedding processions set forth towards Mithi and Karachi, each carrying a beautiful new beginning.',
     baraatRoutesStart: 'The journey begins',
@@ -129,7 +129,7 @@ export const strings = {
 
     gateDialog: 'شادی کا دعوت نامہ', gateDear: 'محترم', gateAnd: 'اور',
     gateBefore: '', gateAfter: 'کی دوہری شادی میں آپ کو دلی محبت سے مدعو کیا جاتا ہے',
-    gateOpen: 'دعوت نامہ کھولیں', gateMusic: 'ہلکی موسیقی کے ساتھ کھلے گا', gateSilent: 'موسیقی کے بغیر کھولیں', gateSkip: 'آگے بڑھیں',
+    gateOpen: 'دعوت نامہ کھولیں', gateMusic: 'ہلکی موسیقی کے ساتھ کھلے گا', gateSilent: 'موسیقی کے بغیر کھولیں',
     gateEnter: 'جشن میں شامل ہوں',
 
     navLabel: 'سیدھا جائیں', navInvite: 'دعوت', navEvents: 'تقریبات', navVenue: 'مقام', navRsvp: 'جواب', navReplied: 'جواب دے دیا',
@@ -181,7 +181,7 @@ export const strings = {
     directionsTba: 'راستے کی تفصیل کا اعلان بعد میں ہو گا', mapTba: 'نقشے کا پن بعد میں دیا جائے گا',
     locationsAria: 'شادی کے مقامات', mapOf: '{name} کا نقشہ',
 
-    happeningNow: 'آج کی تقریب', nextUp: 'اگلی تقریب', inNDays: '{n} دن میں',
+    happeningNow: 'آج کی تقریب', nextUp: 'اگلی تقریب', inNDays: '{n} دن میں', dayN: 'دن {n}',
     baraatRoutesTitle: 'دو باراتیں', baraatRoutesSubtitle: 'دو سفر، ایک آغاز',
     baraatRoutesIntro: 'کنری سے دو باراتیں مِٹھی اور کراچی کی طرف روانہ ہوتی ہیں، ہر ایک اپنے ساتھ ایک خوبصورت نئی شروعات لیے ہوئے۔',
     baraatRoutesStart: 'یہیں سے سفر کا آغاز',
@@ -243,7 +243,7 @@ export const strings = {
 
     gateDialog: 'شاديءَ جو دعوت نامو', gateDear: 'محترم', gateAnd: '۽',
     gateBefore: '', gateAfter: 'جي ٻٽي شاديءَ ۾ توهان کي دل جي گهراين سان دعوت ڏجي ٿي',
-    gateOpen: 'دعوت نامو کوليو', gateMusic: 'هلڪي موسيقيءَ سان کلندو', gateSilent: 'موسيقيءَ کان سواءِ کوليو', gateSkip: 'اڳتي وڌو',
+    gateOpen: 'دعوت نامو کوليو', gateMusic: 'هلڪي موسيقيءَ سان کلندو', gateSilent: 'موسيقيءَ کان سواءِ کوليو',
     gateEnter: 'جشن ۾ شامل ٿيو',
 
     navLabel: 'سڌو وڃو', navInvite: 'دعوت', navEvents: 'تقريبون', navVenue: 'هنڌ', navRsvp: 'جواب', navReplied: 'جواب ڏنو',
@@ -295,7 +295,7 @@ export const strings = {
     directionsTba: 'رستي جي تفصيل جو اعلان پوءِ ٿيندو', mapTba: 'نقشي جو پن پوءِ ڏنو ويندو',
     locationsAria: 'شاديءَ جا هنڌ', mapOf: '{name} جو نقشو',
 
-    happeningNow: 'اڄ جي تقريب', nextUp: 'اڳين تقريب', inNDays: '{n} ڏينهن ۾',
+    happeningNow: 'اڄ جي تقريب', nextUp: 'اڳين تقريب', inNDays: '{n} ڏينهن ۾', dayN: 'ڏينهن {n}',
     baraatRoutesTitle: 'ٻه ڄڃون', baraatRoutesSubtitle: 'ٻه سفر، هڪ شروعات',
     baraatRoutesIntro: 'ڪنري کان ٻه ڄڃون مِٺي ۽ ڪراچيءَ ڏانهن روانيون ٿين ٿيون، هر هڪ پاڻ سان هڪ سهڻي نئين شروعات کڻي.',
     baraatRoutesStart: 'هتان سفر جي شروعات',

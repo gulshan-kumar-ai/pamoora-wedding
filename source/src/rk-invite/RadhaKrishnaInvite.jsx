@@ -26,16 +26,19 @@ export const RK_CONFIG = {
   // Events that share a date are listed under one heading; `who` adds a line under the name.
   // icon: 'wedding' (kalash) | 'haldi' | 'mehndi' | 'sangeet' | 'diya' | 'feast' | 'horse'
   events: [
-    { name: 'Lagan Rasam', icon: 'wedding', date: 'Saturday, 16 January 2027', time: '10:00 AM – 1:00 PM', venue: 'Alfateh Marriage Hall, Kunri' },
-    { name: 'Haldi', icon: 'haldi', date: 'Saturday, 16 January 2027', time: '2:00 PM – 5:00 PM', venue: 'Alfateh Marriage Hall, Kunri' },
-    { name: 'General Dawat', icon: 'feast', date: 'Sunday, 17 January 2027', time: '7:30 PM – 11:00 PM', venue: 'Alfateh Marriage Hall, Kunri' },
-    { name: 'Mehndi & Sangeet Night', icon: 'mehndi', date: 'Monday, 18 January 2027', time: '12:00 AM – 3:00 AM', venue: 'Alfateh Marriage Hall, Kunri' },
-    { name: 'Gaurav Binayak', icon: 'diya', date: 'Monday, 18 January 2027', time: '10:00 AM – 1:00 PM', venue: 'Pamoora House, Kunri' },
-    { name: 'Ghore', icon: 'horse', date: 'Monday, 18 January 2027', time: '4:00 PM – 6:00 PM', venue: 'Pamoora House, Kunri' },
-    { name: 'Main Dawat & Musical Night', icon: 'sangeet', date: 'Monday, 18 January 2027', time: '8:00 PM – 1:00 AM', venue: 'Alfateh Marriage Hall, Kunri' },
-    { name: 'Royal Baraat', who: 'Dr. Grouve Kumar (Gaurav)', icon: 'horse', date: 'Tuesday, 19 January 2027', time: '12:00 PM – 4:00 PM', venue: 'Kunri → Digree' },
-    { name: 'Gulshan Binayak', icon: 'diya', date: 'Saturday, 30 January 2027', time: '3:00 PM – 6:00 PM', venue: 'Pamoora House, Kunri' },
-    { name: 'Royal Baraat', who: 'Engr. Gulshan Kumar', icon: 'horse', date: 'Sunday, 31 January 2027', time: '12:00 PM – 4:00 PM', venue: 'Kunri → Karachi' },
+    { name: 'Lagan Sohan', icon: 'wedding', date: 'Sunday, 17 January 2027', time: '10:00 AM', venue: 'Alfateh Marriage Hall, Kunri' },
+    { name: 'Lunch', icon: 'feast', date: 'Sunday, 17 January 2027', time: '1:00 PM', venue: 'Alfateh Marriage Hall, Kunri' },
+    { name: 'Haldi Carnival', icon: 'haldi', date: 'Sunday, 17 January 2027', time: '3:00 PM', venue: 'Alfateh Marriage Hall, Kunri' },
+    { name: 'Lagan Dinner', icon: 'feast', date: 'Sunday, 17 January 2027', time: '8:00 PM', venue: 'Alfateh Marriage Hall, Kunri' },
+    { name: 'Grouve Vinayak', icon: 'diya', date: 'Monday, 18 January 2027', time: '9:00 AM', venue: 'Pamoora House, Kunri' },
+    { name: 'Pre-Wedding Party', icon: 'sangeet', date: 'Monday, 18 January 2027', time: '12:00 PM', venue: 'Alfateh Marriage Hall, Kunri' },
+    { name: 'Rasam Ghori', icon: 'horse', date: 'Monday, 18 January 2027', time: '5:00 PM', venue: 'Pamoora House, Kunri' },
+    { name: 'Mehndi Dinner', icon: 'feast', date: 'Monday, 18 January 2027', time: '8:00 PM', venue: 'Alfateh Marriage Hall, Kunri' },
+    { name: 'Mehndi & Sangeet Night', icon: 'mehndi', date: 'Monday, 18 January 2027', time: '10:00 PM', venue: 'Alfateh Marriage Hall, Kunri' },
+    { name: 'Baraat Breakfast', icon: 'feast', date: 'Wednesday, 20 January 2027', time: '9:00 AM', venue: 'Pamoora House, Kunri' },
+    { name: 'Baraat Departure', who: 'Dr. Grouve Kumar (Gaurav)', icon: 'horse', date: 'Wednesday, 20 January 2027', time: '11:00 AM', venue: 'Pamoora House, Kunri → Mithi' },
+    { name: 'Gulshan Vinayak', icon: 'diya', date: 'Saturday, 30 January 2027', time: '11:00 AM', venue: 'Pamoora House, Kunri' },
+    { name: 'Baraat Departure', who: 'Engr. Gulshan Kumar', icon: 'horse', date: 'Sunday, 31 January 2027', time: '11:00 AM', venue: 'Pamoora House, Kunri → Karachi' },
   ],
 
   // The wedding day (the date block on "The Wedding" page)

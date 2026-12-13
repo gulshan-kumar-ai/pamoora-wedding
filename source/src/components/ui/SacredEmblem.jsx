@@ -269,12 +269,18 @@ function GoldRule({ flip = false, animate }) {
 /** Om medallion flanked by sathiyas, joined with fine antique-gold rules. */
 export default function SacredEmblem({ om = true, swastika = true, animate = true, className = '' }) {
   if (!om && !swastika) return null;
-  const sathiya = `h-[clamp(15px,2.5svh,22px)] w-auto text-royal-red ${animate ? 'royal-pop' : ''}`;
+  // Each sathiya pops in, then turns slowly clockwise for as long as the scene is on screen
+  // (the pop on the wrapper, the turn on the drawing: the two transforms would otherwise clash)
+  const sathiya = (
+    <span className={`inline-flex ${animate ? 'royal-pop' : ''}`}>
+      <Swastika className={`h-[clamp(15px,2.5svh,22px)] w-auto text-royal-red ${animate ? 'amb amb-spin' : ''}`} />
+    </span>
+  );
   return (
     <div className={`flex items-center justify-center gap-2.5 sm:gap-3.5 ${className}`}>
       {swastika && (
         <>
-          <Swastika className={sathiya} />
+          {sathiya}
           <GoldRule animate={animate} />
         </>
       )}
@@ -282,7 +288,7 @@ export default function SacredEmblem({ om = true, swastika = true, animate = tru
       {swastika && (
         <>
           <GoldRule flip animate={animate} />
-          <Swastika className={sathiya} />
+          {sathiya}
         </>
       )}
     </div>

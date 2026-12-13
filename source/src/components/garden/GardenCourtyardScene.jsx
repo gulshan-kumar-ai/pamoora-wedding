@@ -134,6 +134,7 @@ export default function GardenCourtyardScene({ wedding }) {
       <div className="relative z-10 -mt-[100svh] px-3 pb-16 pt-[100svh] sm:px-6 sm:pb-[26svh] sm:pt-[122svh]">
         <div ref={invRef} id="invitation" style={{ perspective: '1200px' }}>
           <motion.div
+            className="relative isolate"
             style={{
               scale: cardRecedeScale,
               rotateX: cardRecedeRotateX,
@@ -143,6 +144,12 @@ export default function GardenCourtyardScene({ wedding }) {
               willChange: 'transform, opacity',
             }}
           >
+            {/* Warm lamplight behind the card, lifting it off the busy garden */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-[3%] -z-10 h-[94%] w-[min(640px,calc(100vw-48px))] -translate-x-1/2 rounded-[48px] xl:w-[min(700px,calc(100vw-48px))]"
+              style={{ background: 'rgba(255,242,214,0.9)', boxShadow: '0 0 110px 80px rgba(255,242,214,0.82)' }}
+            />
             <InvitationCard wedding={wedding} />
           </motion.div>
         </div>

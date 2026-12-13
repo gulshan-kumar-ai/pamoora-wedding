@@ -132,8 +132,7 @@ const Cover = memo(function Cover({ side }) {
 /**
  * The opening: the closed invitation before the temple doors, greeting the guest by name on a
  * personal link. "Open the Invitation" (or a tap anywhere) opens the card, which is also the gesture
- * browsers require before music may play; "Enter the Celebration", on the open card, goes in, and
- * "Skip" goes straight in, at any moment.
+ * browsers require before music may play; "Enter the Celebration", on the open card, goes in.
  *
  * The same doors and card are written into the page at build time (src/boot/staticGate.jsx), so they
  * show before this script has loaded; these then take their place, looking the same.
@@ -142,8 +141,7 @@ export default function OpeningGate({ wedding, guest, onOpen, onEnter, onDone })
   const { t } = useLanguage();
   const reduce = useReducedMotion();
   // 'closed' → 'open' (the card opens; the guest reads it) → 'enter' (the doors swing open on the
-  // page), or 'fade':
-  // Skip, and reduced motion, only fade the gate away
+  // page), or 'fade': reduced motion only fades the gate away
   const [phase, setPhase] = useState('closed');
   const [cardOpen, setCardOpen] = useState(false);
   const stageRef = useRef('closed'); // the same, at once (taps and timers read it)
@@ -209,7 +207,7 @@ export default function OpeningGate({ wedding, guest, onOpen, onEnter, onDone })
     onDone();
   };
 
-  // Into the page: the doors swing open on it, or (Skip, reduced motion) the gate only fades
+  // Into the page: the doors swing open on it, or (reduced motion) the gate only fades
   const enter = (fade) => {
     stageRef.current = 'leaving';
     onEnter?.();
@@ -218,28 +216,21 @@ export default function OpeningGate({ wedding, guest, onOpen, onEnter, onDone })
     window.setTimeout(finish, ((fade ? 0 : DOOR_SECONDS) + FADE_SECONDS) * 1000 + 600);
   };
 
-  // withMusic: false for "Open without music". skip: "Skip", straight in.
-  const open = (withMusic, skip = false) => {
+  // withMusic: false for "Open without music"
+  const open = (withMusic) => {
     const stage = stageRef.current;
     if (stage === 'leaving') {
       finish(); // a tap while the doors open: straight in
       return;
     }
-    if (stage === 'open') {
-      if (skip) enter(true); // the card is open: only "Skip" (or "Enter the Celebration") goes in
-      return;
-    }
+    if (stage === 'open') return; // the card is open: only "Enter the Celebration" goes in
     onOpen(withMusic);
-    if (skip) {
-      enter(true);
-      return;
-    }
     stageRef.current = 'open';
     openedAt.current = performance.now();
     setCardOpen(true);
     setPhase('open');
-    // The button fades away: the keyboard's place stays in the dialog (Tab reaches "Skip", the
-    // language choice, then "Enter the Celebration"), without a ring to draw the eye
+    // The button fades away: the keyboard's place stays in the dialog (Tab reaches the language
+    // choice, then "Enter the Celebration"), without a ring to draw the eye
     rootRef.current?.focus({ preventScroll: true });
   };
 
@@ -259,7 +250,7 @@ export default function OpeningGate({ wedding, guest, onOpen, onEnter, onDone })
     const early = window.__gateRequest;
     window.__gateRequest = undefined;
     document.documentElement.removeAttribute('data-boot-pending');
-    if (early) open(early !== 'silent', early === 'skip');
+    if (early) open(early !== 'silent');
     else buttonRef.current?.focus({ preventScroll: true });
     return () => lockScroll(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -327,14 +318,8 @@ export default function OpeningGate({ wedding, guest, onOpen, onEnter, onDone })
         )}
 
         <p dir="ltr" {...reveal('gate-reveal-name mt-[1.4svh] font-display text-[clamp(1.6rem,min(7.2vw,4.8svh),3rem)] font-semibold leading-[1.12] tracking-[0.01em] text-gold-pale short:mt-1 short:text-[clamp(1.1rem,6svh,1.5rem)]')}>
-          {first.groom} <span className="font-medium italic text-gold-light">&amp;</span> {first.bride}
+          {first.gateName || first.groom} <span className="font-medium italic text-gold-light">&amp;</span> {second.gateName || second.groom}
         </p>
-        <div {...reveal('gate-reveal-name flex flex-col items-center')}>
-          <p className="nastaliq font-display text-[clamp(0.95rem,2.4svh,1.2rem)] italic leading-snug text-ivory/70 rtl:text-[clamp(1.1rem,2.8svh,1.4rem)] short:text-sm">{t('gateAnd')}</p>
-          <p dir="ltr" className="font-display text-[clamp(1.6rem,min(7.2vw,4.8svh),3rem)] font-semibold leading-[1.12] tracking-[0.01em] text-gold-pale short:text-[clamp(1.1rem,6svh,1.5rem)]">
-            {second.groom} <span className="font-medium italic text-gold-light">&amp;</span> {second.bride}
-          </p>
-        </div>
 
         {t('gateAfter') && (
           <p {...reveal('nastaliq mt-[1svh] max-w-[30ch] font-display text-[clamp(1.02rem,min(4.3vw,2.6svh),1.45rem)] font-medium leading-[1.4] text-ivory/90 [text-wrap:balance] short:max-w-md short:text-[0.95rem]')}>
@@ -406,19 +391,6 @@ export default function OpeningGate({ wedding, guest, onOpen, onEnter, onDone })
       <div className="pointer-events-none absolute inset-0 z-[15]" style={phase === 'enter' ? { opacity: 0, transition: 'opacity 0.5s ease' } : undefined}>
         {scenery.motes}
       </div>
-
-      {/* Straight in, at any moment */}
-      <button
-        type="button"
-        data-gate-action="skip"
-        onClick={() => open(true, true)}
-        className="absolute end-[max(0.75rem,env(safe-area-inset-right))] top-[max(0.75rem,env(safe-area-inset-top))] z-30 inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-gold/60 bg-[rgba(52,12,9,0.72)] px-4 py-2 font-sans text-[13px] font-semibold text-ivory shadow-[0_4px_14px_rgba(0,0,0,0.35)] transition hover:bg-[rgba(52,12,9,0.9)] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
-      >
-        {t('gateSkip')}
-        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true">
-          <path d="M4 3l4.5 5L4 13M8.5 3L13 8l-4.5 5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
 
       {/* The invitation, with the language choice above it and the way in below (phones held sideways:
           the card at one side, both beside it). Sizes follow the screen's height, so "Open the

@@ -16,7 +16,10 @@ const reveal = {
 
 const SHORT_SCREEN = '(orientation: landscape) and (max-height: 500px)';
 const reserveFor = (short) => (short ? 24 : 72);
-const MIN_FIT = 0.62;
+// Phones (portrait): never shrink the words below easy reading; a card taller than the screen is
+// simply scrolled. Larger screens (and phones on their side) may shrink further to show it whole.
+const PHONE = '(max-width: 639px) and (orientation: portrait)';
+const minFit = () => (window.matchMedia(PHONE).matches ? 0.9 : 0.62);
 
 function useFitToScreen(ref, key) {
   useLayoutEffect(() => {
@@ -27,12 +30,13 @@ function useFitToScreen(ref, key) {
       frame = 0;
       const short = window.matchMedia(SHORT_SCREEN).matches;
       const avail = document.documentElement.clientHeight - reserveFor(short);
+      const floor = minFit();
       let s = 1;
       el.style.setProperty('--fit', '1');
       for (let i = 0; i < 5; i += 1) {
         const h = el.offsetHeight;
-        if (h <= avail || s <= MIN_FIT) break;
-        s = Math.max(MIN_FIT, s * (avail / h) * 0.99);
+        if (h <= avail || s <= floor) break;
+        s = Math.max(floor, s * (avail / h) * 0.99);
         el.style.setProperty('--fit', s.toFixed(3));
       }
     };
@@ -63,8 +67,8 @@ function useFitToScreen(ref, key) {
 function Lineage({ template, names, className = '', small = false }) {
   const [before, after = ''] = template.split('{name}');
   return (
-    <p className={`font-display leading-snug text-ivory/65 ${small ? 'text-[12px]' : 'text-[13px]'} ${className}`}>
-      {before}<bdi className="font-medium text-ivory/85">{names}</bdi>{after}
+    <p className={`font-display leading-snug text-ivory/90 ${small ? 'text-[12px]' : 'text-[clamp(14px,0.95em,16px)]'} ${className}`}>
+      {before}<bdi className="font-semibold text-gold-light">{names}</bdi>{after}
     </p>
   );
 }
@@ -116,15 +120,15 @@ function Name({ honorific, name }) {
   return (
     <div dir="ltr" className="flex min-w-0 w-full flex-col items-center overflow-hidden">
       {honorific && (
-        <span className="font-caps font-semibold tracking-[0.2em] text-saffron-light"
-              style={{ fontSize: 'max(12px, 0.75em)' }}>
+        <span className="font-caps font-bold tracking-[0.24em] text-[#F6C77A]"
+              style={{ fontSize: 'max(12px, 0.8em)' }}>
           {honorific}
         </span>
       )}
       {/* Gold script name on the crimson scroll */}
       <AnimatedLetters
         text={name}
-        className="font-script text-[2em] leading-[1.12] text-gold-light sm:text-[2.25em]"
+        className="inv-name font-script text-[2.1em] leading-[1.12] sm:text-[2.4em]"
       />
     </div>
   );
@@ -151,23 +155,33 @@ function Couples({ couples }) {
   const { t } = useLanguage();
   const [a, b] = couples;
 
+  // Each couple takes the same four rows (groom · WEDS · bride · her father), shared across both
+  // columns through a subgrid: a groom's name that wraps to two lines moves the other side down with
+  // it, so the two WEDS, the two brides and the two fathers' lines stay level. The shorter name sits
+  // in the middle of its row.
   const CouplePair = ({ couple }) => (
-    <div className="flex flex-col items-center">
-      <Name honorific={honorificOf(couple.groomPrefix, couple.groomTitle)} name={groomFull(couple)} />
+    <div className="row-span-4 grid min-w-0 grid-rows-subgrid justify-items-center">
+      <div className="flex w-full self-center">
+        <Name honorific={honorificOf(couple.groomPrefix, couple.groomTitle)} name={groomFull(couple)} />
+      </div>
       <WedsBadge />
-      <Name honorific={honorificOf(couple.bridePrefix, couple.brideTitle)} name={brideFull(couple)} />
-      {couple.brideParents && (
-        <Lineage template={t('daughterOf')} names={couple.brideParents} className="mt-[0.2em] text-center" small />
+      <div className="flex w-full self-center">
+        <Name honorific={honorificOf(couple.bridePrefix, couple.brideTitle)} name={brideFull(couple)} />
+      </div>
+      {couple.brideParents ? (
+        <Lineage template={t('daughterOf')} names={couple.brideParents} className="mt-[0.3em] text-center" />
+      ) : (
+        <span />
       )}
     </div>
   );
 
   return (
     <motion.div variants={reveal} className="w-full">
-      <div className="grid grid-cols-[1fr_1px_1fr] items-start gap-x-[0.5em]">
-        <div className="min-w-0"><CouplePair couple={a} /></div>
-        <div className="mt-[0.4em] self-stretch bg-gradient-to-b from-transparent via-gold/55 to-transparent" />
-        <div className="min-w-0"><CouplePair couple={b} /></div>
+      <div className="grid grid-cols-[1fr_1px_1fr] grid-rows-[repeat(4,auto)] gap-x-[0.5em]">
+        <CouplePair couple={a} />
+        <div className="row-span-4 mt-[0.4em] self-stretch bg-gradient-to-b from-transparent via-gold/55 to-transparent" />
+        <CouplePair couple={b} />
       </div>
     </motion.div>
   );
@@ -205,7 +219,7 @@ export default function InvitationCard({ wedding }) {
   return (
     <div
       ref={cardRef}
-      className="inv-card mx-auto w-full max-w-[min(520px,calc(100vw-24px))] lg:max-w-[min(560px,calc(100vw-24px))] short:max-w-[min(820px,calc(100vw-24px))]"
+      className="inv-card mx-auto w-full max-w-[min(520px,calc(100vw-24px))] lg:max-w-[min(620px,calc(100vw-24px))] xl:max-w-[min(680px,calc(100vw-24px))] short:max-w-[min(820px,calc(100vw-24px))]"
       style={{ perspective: '1200px' }}
     >
       <motion.div
@@ -221,7 +235,7 @@ export default function InvitationCard({ wedding }) {
       >
         <ScrollBanner
           sheenStyle={reduce || isCoarse ? undefined : { background: sheenBg }}
-          contentClassName="px-[1.2em] py-[1.8em] sm:px-[2.2em] sm:py-[2.3em] short:px-[2em] short:py-[1.3em]"
+          contentClassName="px-[max(30px,1.2em)] py-[max(40px,1.8em)] sm:px-[max(46px,2.2em)] sm:py-[max(50px,2.3em)] short:px-[max(40px,2em)] short:py-[max(36px,1.3em)]"
         >
 
           {/* Om watermark — subtly visible on the dark red */}
@@ -240,25 +254,25 @@ export default function InvitationCard({ wedding }) {
           >
             {/* Header — hosts & request */}
             <motion.header variants={reveal} className="inv-head flex flex-col items-center">
-              <GaneshaEmblem image={artwork.ganesha} label={t('ganesha')} className="h-[3.3em] w-[3.3em]" />
-              <p dir="ltr" className="mt-[0.4em] font-caps text-[13px] font-semibold tracking-[0.16em] text-gold-light">
+              <GaneshaEmblem image={artwork.ganesha} label={t('ganesha')} className="h-[3.8em] w-[3.8em] drop-shadow-[0_0_14px_rgba(255,214,120,0.35)]" />
+              <p dir="ltr" className="inv-gilt mt-[0.45em] font-caps text-[max(13px,0.86em)] font-bold tracking-[0.22em]">
                 {invitation.mantra}
               </p>
               {family.blessings && (
-                <p className="mt-[0.8em] max-w-[26em] font-display text-[0.98em] italic leading-snug text-ivory/80">
+                <p className="mt-[0.8em] max-w-[26em] font-display text-[1em] italic leading-snug text-ivory/90">
                   {family.blessings}
                 </p>
               )}
-              <p dir="ltr" className="mt-[0.35em] font-display text-[1.3em] font-semibold leading-tight text-ivory">
+              <p dir="ltr" className="mt-[0.5em] font-display text-[1.55em] font-bold leading-tight tracking-[0.01em] text-ivory [text-shadow:0_2px_10px_rgba(0,0,0,0.35)]">
                 {family.hosts}
               </p>
-              <p className="mt-[0.3em] max-w-[27em] font-display text-[1.02em] leading-snug text-ivory/90">
+              <p className="mt-[0.4em] max-w-[30em] text-balance font-display text-[1.08em] leading-snug text-ivory">
                 {invitation.request}
               </p>
             </motion.header>
 
             <div className="inv-orn-1 flex justify-center py-[0.9em]" aria-hidden="true">
-              <Ornament className="h-[0.7em] w-[11em]" />
+              <Ornament className="h-[0.8em] w-[14em]" />
             </div>
 
             <div className="inv-couples">
@@ -266,31 +280,33 @@ export default function InvitationCard({ wedding }) {
             </div>
 
             <div className="inv-orn-2 flex justify-center py-[0.9em]" aria-hidden="true">
-              <Ornament className="h-[0.7em] w-[11em]" />
+              <Ornament className="h-[0.8em] w-[14em]" />
             </div>
 
             {/* Closing */}
             <motion.div variants={reveal} className="inv-close mt-[0.8em] flex flex-col items-center">
               {/* The two weddings, then where the celebrations begin */}
-              <WeddingDays wedding={wedding} tone="dark" className="font-sans text-[0.9em] font-semibold text-gold-light rtl:text-[1em]" />
-              {wedding.startLine && (
-                <p className="mb-[0.55em] mt-[0.3em] font-display text-[0.95em] italic text-ivory/85">{wedding.startLine}</p>
-              )}
-              <p className="font-display text-[1em] italic text-ivory/90">{invitation.closing}</p>
+              <div className="inv-dates w-[calc(100%-1.4em)] max-w-[30em] rounded-[0.4em] px-[0.9em] py-[0.6em]">
+                <WeddingDays wedding={wedding} tone="dark" className="gap-[0.3em] font-display text-[1.02em] font-semibold text-gold-pale rtl:text-[1.05em]" />
+                {wedding.startLine && (
+                  <p className="mt-[0.4em] border-t border-gold/30 pt-[0.4em] font-display text-[0.98em] italic text-ivory/90">{wedding.startLine}</p>
+                )}
+              </div>
+              <p className="mt-[0.75em] font-display text-[1.06em] italic text-ivory">{invitation.closing}</p>
               {invitation.quote && (
-                <blockquote className="mt-[0.6em] w-full max-w-[28em] border-y border-gold/40 px-[0.6em] py-[0.55em]">
-                  <p className="font-display text-[1.02em] italic leading-snug text-ivory/95">
+                <blockquote className="mt-[0.7em] w-full max-w-[30em] border-y border-gold/45 px-[0.6em] py-[0.6em]">
+                  <p className="font-display text-[1.06em] italic leading-snug text-ivory">
                     “{invitation.quote}”
                   </p>
                   {invitation.quoteBy && (
-                    <cite className="mt-[0.35em] block font-caps text-[12px] font-semibold not-italic tracking-[0.16em] text-saffron-light">
+                    <cite className="mt-[0.4em] block font-caps text-[max(12px,0.8em)] font-bold not-italic tracking-[0.18em] text-[#F6C77A]">
                       — <bdi>{invitation.quoteBy}</bdi>
                     </cite>
                   )}
                 </blockquote>
               )}
               {invitation.compliments && (
-                <p className="mt-[0.6em] text-balance font-caps text-[12px] font-semibold tracking-[0.12em] text-gold-light rtl:tracking-normal">
+                <p className="inv-gilt mt-[0.7em] text-balance font-caps text-[max(12px,0.84em)] font-bold tracking-[0.14em] rtl:tracking-normal">
                   {invitation.compliments}
                 </p>
               )}

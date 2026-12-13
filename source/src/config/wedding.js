@@ -13,10 +13,10 @@ export const wedding = {
 
   location: 'Kunri, Sindh, Pakistan',
   // Under the couples on the hero and the invitation card: where the celebrations begin, then one line
-  // per wedding, "Grouve & Payal — 19 January 2027 · Mithi". Those two lines are made from `couples`
-  // and the two Vivah events (phere: true, in the couples' order): the Vivah's date and its venue's
-  // town. The page description, link preview and share message use the same lines.
-  startLine: 'Celebrations begin 16 January · Kunri, Sindh',
+  // per wedding, "Grouve & Payal — 20 January 2027 · Mithi". Those two lines are made from `couples`
+  // and the two baraats (the events with a `route`, in the couples' order): the baraat's date and the
+  // town it goes to. The page description, link preview and share message use the same lines.
+  startLine: 'Celebrations begin 17 January · Kunri, Sindh',
 
   // Auspicious emblem shown above the hero title
   emblem: {
@@ -103,6 +103,7 @@ export const wedding = {
       // (ceremony 05) and "Dr. Grouve Kumar (Gaurav)" in the event titles and descriptions below, the
       // same in wedding.i18n.js (ur, sd) and in RK_CONFIG (src/rk-invite/RadhaKrishnaInvite.jsx).
       groom: 'Grouve',
+      gateName: 'Gaurav', // on the opening doors, "the weddings of Gaurav & Gulshan" (the grooms only)
       groomName: 'Grouve Kumar (Gaurav)',
       groomTitle: 'Dr.',
       bride: 'Payal',
@@ -174,29 +175,40 @@ export const wedding = {
   //   hostedBy shown on the card as "Hosted by"
 
   events: [
+    // ── Sunday 17 January · Kunri ──
     {
-      id: 'lagan',
+      id: 'lagan-sohan',
       motif: 'marigold',
-      title: 'Lagan Rasam',
-      short: 'Lagan',
-      start: '2027-01-16T10:00:00+05:00',
-      end: '2027-01-16T13:00:00+05:00',
+      title: 'Lagan Sohan',
+      short: 'Lagan Sohan',
+      start: '2027-01-17T10:00:00+05:00',
+      end: null, // TODO: [END TIME], as '2027-01-17THH:MM:00+05:00' (the card shows the start time until then)
       venueId: 'hall',
       dressCode: 'Traditional',
       dressColors: ['sindoor', 'gold'],
-      description: 'The auspicious Lagan ceremony marks the formal beginning of the wedding rituals, with sacred rites and blessings from the family elders.',
+      description: 'The auspicious Lagan Sohan marks the formal beginning of the wedding celebrations, with sacred rites and blessings from the family elders.',
     },
     {
-      id: 'haldi',
+      id: 'lunch',
+      motif: 'lotus',
+      title: 'Lunch',
+      short: 'Lunch',
+      start: '2027-01-17T13:00:00+05:00',
+      end: null,
+      venueId: 'hall',
+      description: 'A warm afternoon meal together with family and guests after the Lagan.',
+    },
+    {
+      id: 'haldi-carnival',
       motif: 'marigold',
-      title: 'Haldi',
-      short: 'Haldi',
-      start: '2027-01-16T14:00:00+05:00',
-      end: '2027-01-16T17:00:00+05:00',
+      title: 'Haldi Carnival',
+      short: 'Haldi Carnival',
+      start: '2027-01-17T15:00:00+05:00',
+      end: null,
       venueId: 'hall',
       dressCode: 'Yellow & Marigold',
       dressColors: ['yellow', 'marigold'],
-      description: 'Turmeric, blessings and laughter — the grooms are showered with haldi by family and friends.',
+      description: 'Turmeric, blessings and laughter: a carnival of colour as the grooms are showered with haldi by family and friends.',
       image: {
         fallback: 'photos/haldi.png',
         webp: 'photos/haldi.webp',
@@ -206,141 +218,132 @@ export const wedding = {
       },
     },
     {
-      id: 'dawat-general',
+      id: 'lagan-dinner',
+      motif: 'fire',
+      title: 'Lagan Dinner',
+      short: 'Lagan Dinner',
+      start: '2027-01-17T20:00:00+05:00',
+      end: null,
+      venueId: 'hall',
+      description: 'The first day of celebrations closes with a festive dinner for family and guests.',
+    },
+    // ── Monday 18 January · Kunri ──
+    {
+      id: 'vinayak-grouve',
+      motif: 'lotus',
+      title: 'Grouve Vinayak',
+      short: 'Grouve Vinayak',
+      start: '2027-01-18T09:00:00+05:00',
+      end: null,
+      venueId: 'residence', // TODO: [CONFIRM VENUE] of Grouve's Vinayak (not given; Gulshan's is at Pamoora House)
+      dressCode: 'Traditional',
+      dressColors: ['sindoor', 'gold'],
+      description: 'The sacred Vinayak Puja for Dr. Grouve Kumar (Gaurav), seeking Lord Ganesha\'s blessings before the baraat.',
+    },
+    {
+      id: 'pre-wedding-party',
       motif: 'dhol',
-      title: 'General Dawat',
-      short: 'General Dawat',
-      start: '2027-01-17T19:30:00+05:00',
-      end: '2027-01-17T23:00:00+05:00',
+      title: 'Pre-Wedding Party',
+      short: 'Pre-Wedding Party',
+      start: '2027-01-18T12:00:00+05:00',
+      end: null,
       venueId: 'hall',
       dressCode: 'Festive',
       dressColors: ['marigold', 'sindoor'],
-      description: 'A joyful dinner gathering for family and guests to celebrate the beginning of the festivities.',
+      description: 'Music, games and good company: a joyful afternoon with family and friends before the weddings.',
     },
     {
-      id: 'mehndi',
-      motif: 'dhol',
-      title: 'Mehndi & Sangeet Night',
-      short: 'Mehndi',
-      start: '2027-01-18T00:00:00+05:00',
-      end: '2027-01-18T03:00:00+05:00',
-      venueId: 'hall',
-      dressCode: 'Vibrant Festive',
-      dressColors: ['green', 'pink'],
-      description: 'A midnight mehndi celebration with henna, dholki and Sindhi folk songs into the early hours.',
-    },
-    {
-      id: 'binayak-grouve',
+      id: 'rasam-ghori',
       motif: 'lotus',
-      title: 'Gaurav Binayak',
-      short: 'Gaurav Binayak',
-      start: '2027-01-18T10:00:00+05:00',
-      end: '2027-01-18T13:00:00+05:00',
-      venueId: 'residence',
-      dressCode: 'Traditional',
-      dressColors: ['sindoor', 'gold'],
-      description: 'The sacred Binayak (Vinayak Puja) ceremony for Dr. Grouve Kumar (Gaurav) — seeking Lord Ganesha\'s blessings before the baraat.',
-    },
-    {
-      id: 'ghore',
-      motif: 'lotus',
-      title: 'Ghore',
-      short: 'Ghore',
-      start: '2027-01-18T16:00:00+05:00',
-      end: '2027-01-18T18:00:00+05:00',
+      title: 'Rasam Ghori',
+      short: 'Rasam Ghori',
+      start: '2027-01-18T17:00:00+05:00',
+      end: null,
       venueId: 'residence',
       dressCode: 'Royal Traditional',
       dressColors: ['sindoor', 'gold'],
-      description: 'The groom mounts the decorated horse to the sounds of the dhol — the royal baraat procession prepares to set out.',
+      description: 'The grooms mount the decorated mare to the sound of the dhol, as the family prepares for the royal baraat.',
       image: {
         fallback: 'photos/ghori.png',
         webp: 'photos/ghori.webp',
         width: 335,
         height: 371,
-        alt: 'Grouve and Gulshan on decorated horses — the Ghore ceremony',
+        alt: 'Grouve and Gulshan on decorated horses for the Rasam Ghori',
       },
     },
     {
-      id: 'dawat-main',
+      id: 'mehndi-dinner',
       motif: 'fire',
-      title: 'Main Dawat & Musical Night',
-      short: 'Main Dawat',
+      title: 'Mehndi Dinner',
+      short: 'Mehndi Dinner',
       start: '2027-01-18T20:00:00+05:00',
-      end: '2027-01-19T01:00:00+05:00',
+      end: null,
       venueId: 'hall',
-      dressCode: 'Traditional Formal',
-      dressColors: ['sindoor', 'gold'],
-      description: 'The grand wedding dinner followed by a spectacular musical night — celebrate with family and friends under the stars.',
+      description: 'Dinner with family and guests, ahead of the Mehndi & Sangeet Night.',
     },
     {
-      id: 'baraat-grouve',
+      id: 'mehndi-sangeet',
+      motif: 'dhol',
+      title: 'Mehndi & Sangeet Night',
+      short: 'Mehndi & Sangeet',
+      start: '2027-01-18T22:00:00+05:00',
+      end: null,
+      venueId: 'hall',
+      dressCode: 'Vibrant Festive',
+      dressColors: ['green', 'pink'],
+      description: 'Henna, dholki, songs and dance: a night of mehndi and sangeet with Sindhi folk music into the early hours.',
+    },
+    // ── Wednesday 20 January · Kunri → Mithi ──
+    {
+      id: 'baraat-breakfast',
       motif: 'lotus',
-      title: 'Royal Baraat — Dr. Grouve Kumar (Gaurav)',
+      title: 'Baraat Breakfast',
+      short: 'Baraat Breakfast',
+      start: '2027-01-20T09:00:00+05:00',
+      end: null,
+      venueId: 'residence',
+      description: 'Breakfast at Pamoora House for the family and the baraatis before the baraat sets out.',
+    },
+    {
+      // The baraats (route) also give the date and town of each wedding, in the couples' order:
+      // "Grouve & Payal — 20 January 2027 · Mithi" (see config/weddingDays.js)
+      id: 'baraat-grouve',
+      motif: 'fire',
+      title: 'Baraat Departure — Dr. Grouve Kumar (Gaurav)',
       short: 'Grouve Baraat',
-      date: '2027-01-19',
-      start: '2027-01-19T09:00:00+05:00', // departs Kunri
-      end: null, // TODO: [ARRIVAL TIME] in Mithi, as '2027-01-19THH:MM:00+05:00'
+      start: '2027-01-20T11:00:00+05:00', // departs Pamoora House, Kunri
+      end: null, // TODO: [ARRIVAL TIME] in Mithi, as '2027-01-20THH:MM:00+05:00'
       venueId: 'residence',
       route: { from: 'Kunri', to: 'Mithi' },
       dressCode: 'Royal Traditional',
       dressColors: ['sindoor', 'gold'],
-      description: 'Dr. Grouve Kumar (Gaurav)\'s royal baraat procession sets out from Kunri to Mithi, bringing the family\'s joy and blessings to the bride\'s home.',
+      description: 'Dr. Grouve Kumar (Gaurav)\'s royal baraat sets out from Pamoora House, Kunri for Mithi, carrying the family\'s joy and blessings to the bride\'s home.',
     },
+    // ── Saturday 30 and Sunday 31 January · Kunri → Karachi ──
     {
-      id: 'vivah-grouve',
-      motif: 'fire',
-      title: 'Vivah Sanskar — Dr. Grouve Kumar (Gaurav) weds Dr. Payal Kumari',
-      short: 'Grouve Vivah',
-      phere: true,
-      date: '2027-01-19',
-      start: null, // TODO: [START TIME] of the phere muhurat, as '2027-01-19THH:MM:00+05:00'
-      end: null, // TODO: [END TIME] of the phere muhurat
-      venueId: 'vivah-mithi',
-      hostedBy: 'Family of Seth Kelash Harani',
-      dressCode: 'Traditional',
-      dressColors: ['sindoor', 'gold'],
-      description: 'The sacred pheras around the holy Agni, as Dr. Grouve and Dr. Payal take the seven vows (saat vachan) and begin their life together.',
-    },
-    {
-      id: 'binayak-gulshan',
+      id: 'vinayak-gulshan',
       motif: 'lotus',
-      title: 'Gulshan Binayak',
-      short: 'Gulshan Binayak',
-      start: '2027-01-30T15:00:00+05:00',
-      end: '2027-01-30T18:00:00+05:00',
+      title: 'Gulshan Vinayak',
+      short: 'Gulshan Vinayak',
+      start: '2027-01-30T11:00:00+05:00',
+      end: null,
       venueId: 'residence',
       dressCode: 'Traditional',
       dressColors: ['sindoor', 'gold'],
-      description: 'The sacred Binayak (Vinayak Puja) ceremony for Engr. Gulshan Kumar — seeking Lord Ganesha\'s blessings before the baraat to Karachi.',
+      description: 'The sacred Vinayak Puja for Engr. Gulshan Kumar, seeking Lord Ganesha\'s blessings before the baraat to Karachi.',
     },
     {
       id: 'baraat-gulshan',
       motif: 'fire',
-      title: 'Royal Baraat — Engr. Gulshan Kumar',
+      title: 'Baraat Departure — Engr. Gulshan Kumar',
       short: 'Gulshan Baraat',
-      date: '2027-01-31',
-      start: null, // TODO: [DEPARTURE TIME] from Kunri (a 5–6 hour drive), as '2027-01-31THH:MM:00+05:00'
+      start: '2027-01-31T11:00:00+05:00', // departs Pamoora House, Kunri
       end: null, // TODO: [ARRIVAL TIME] in Karachi, as '2027-01-31THH:MM:00+05:00'
       venueId: 'residence',
       route: { from: 'Kunri', to: 'Karachi' },
       dressCode: 'Royal Traditional',
       dressColors: ['sindoor', 'gold'],
-      description: 'Engr. Gulshan Kumar\'s royal baraat travels from Kunri to Karachi, bringing the family\'s love and blessings to celebrate with the bride\'s family.',
-    },
-    {
-      id: 'vivah-gulshan',
-      motif: 'fire',
-      title: 'Vivah Sanskar — Engr. Gulshan Kumar weds Dr. Prena Kumari',
-      short: 'Gulshan Vivah',
-      phere: true,
-      date: '2027-01-31',
-      start: null, // TODO: [START TIME] of the phere muhurat, as '2027-01-31THH:MM:00+05:00'
-      end: null, // TODO: [END TIME] of the phere muhurat
-      venueId: 'vivah-karachi',
-      hostedBy: 'Family of Seth Tarachand Dedha',
-      dressCode: 'Traditional',
-      dressColors: ['sindoor', 'gold'],
-      description: 'The sacred pheras around the holy Agni, as Engr. Gulshan and Dr. Prena take the seven vows (saat vachan) and begin their life together.',
+      description: 'Engr. Gulshan Kumar\'s royal baraat sets out from Pamoora House, Kunri for Karachi, carrying the family\'s love and blessings to the bride\'s family.',
     },
   ],
 
@@ -354,7 +357,7 @@ export const wedding = {
   venues: [
     {
       id: 'residence',
-      tab: 'Pamoora House · Baraat', // the Haldi is at the hall (see its event)
+      tab: 'Pamoora House · Baraat',
       name: 'Pamoora House',
       town: 'Kunri',
       address: 'Kunri, District Umerkot, Sindh',
@@ -363,11 +366,11 @@ export const wedding = {
         'The family residence of the Pamoora Pariwar in Kunri',
         'Message the family when you reach Kunri and we will guide you to the door',
       ],
-      hosts: 'Ganesh Sthapana, Haldi and the Baraat departure',
+      hosts: 'Vinayak Puja, Rasam Ghori, Baraat Breakfast and the Baraat departures',
     },
     {
       id: 'hall',
-      tab: 'Alfateh Marriage Hall · Dawat',
+      tab: 'Alfateh Marriage Hall · Celebrations',
       name: 'Alfateh Marriage Hall',
       town: 'Kunri',
       address: 'Kunri, District Umerkot, Sindh',
@@ -375,10 +378,10 @@ export const wedding = {
       // a pin link goes in mapUrl
       mapQuery: 'Alfateh Marriage Hall, Kunri, Sindh, Pakistan',
       landmarks: [
-        'Venue for the Mehndi & Sangeet Night, General Dawat and Main Dawat & Musical Night',
+        'Venue for the Lagan Sohan, Haldi Carnival, Pre-Wedding Party and Mehndi & Sangeet Night',
         'Volunteers will guide cars to the parking area from 7:00 PM',
       ],
-      hosts: 'Mehndi & Sangeet Night, General Dawat & Main Dawat',
+      hosts: 'Lagan Sohan, Haldi Carnival, Pre-Wedding Party, Mehndi & Sangeet and the dinners',
     },
     {
       id: 'vivah-mithi',
@@ -414,24 +417,14 @@ export const wedding = {
     // With an endpoint, also count how often the invitation is opened (Summary and Visits tabs)
     countVisits: true,
     maxGuests: 10,
-    // "Which celebrations?": one choice per couple (couples[0], couples[1]), shown with its dates. The
-    // ceremonies on the page are grouped the same way, "Grouve & Payal's wedding (16–19 Jan)" and so on:
-    // each wedding takes the ceremonies up to its `to` day.
+    // "Which celebrations?": one choice per couple (couples[0], couples[1]), shown with its dates,
+    // "Grouve & Payal's wedding (17–20 Jan)".
     weddings: [
-      { id: 'grouve-payal', couple: 0, from: '2027-01-16', to: '2027-01-19' },
-      {
-        id: 'gulshan-prena',
-        couple: 1,
-        from: '2027-01-30',
-        to: '2027-01-31',
-        // Shown as a line under the heading of this wedding (optional; '' to hide). Translated by id
-        // in wedding.i18n.js. The ceremonies in Kunri (Haldi, Mehndi, Dawat) welcome every guest,
-        // so this line makes clear they are not only for the first wedding.
-        note: 'Haldi, Mehndi and the Dawat in Kunri are shared celebrations for both grooms.',
-      },
+      { id: 'grouve-payal', couple: 0, from: '2027-01-17', to: '2027-01-20' },
+      { id: 'gulshan-prena', couple: 1, from: '2027-01-30', to: '2027-01-31' },
     ],
     // Travel questions for guests coming from outside Kunri
-    arrivalDates: ['2027-01-15', '2027-01-16', '2027-01-17', '2027-01-18'],
+    arrivalDates: ['2027-01-16', '2027-01-17', '2027-01-18', '2027-01-19'],
     pickupFrom: [
       { id: 'mirpurkhas', label: 'Mirpurkhas' },
       { id: 'hyderabad', label: 'Hyderabad' },
@@ -468,10 +461,10 @@ export const wedding = {
   finale: {
     eyebrow: 'The auspicious hour approaches',
     title: 'Counting Down to the Shubh Vivah',
-    subtitle: 'Starts 16 January, 2027',
-    // The moment the countdown runs to (with time zone offset): the start of Lagan Rasam, the
+    subtitle: 'Starts 17 January, 2027',
+    // The moment the countdown runs to (with time zone offset): the start of Lagan Sohan, the
     // first event. When it has passed, the countdown gives way to arrivedMessage.
-    countdownTo: '2027-01-16T10:00:00+05:00',
+    countdownTo: '2027-01-17T10:00:00+05:00',
     arrivedMessage: 'The celebrations have begun. Welcome to Kunri!',
     regards: 'With warm regards,',
     family: 'Pamoora & Ratnani Pariwar',

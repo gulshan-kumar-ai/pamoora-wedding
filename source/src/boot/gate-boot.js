@@ -6,7 +6,7 @@
  *  · it picks the language the page will open in (as initialLanguage() in src/i18n.jsx) and shows the
  *    doors' words in it, and greets the guest by name on a personal link (as readGuest() in src/guest.js);
  *  · a tap on English · اردو · سنڌي switches at once (and is remembered, so the page keeps it);
- *  · a tap on "Open the Invitation", "Open without music", "Skip" or anywhere on the doors is kept until
+ *  · a tap on "Open the Invitation", "Open without music" or anywhere on the doors is kept until
  *    the page is ready, which then carries it out (OpeningGate), and the button shows it is on its way.
  * A plain script (no modules or newer syntax), inlined by the build.
  */

@@ -33,7 +33,7 @@ function Hairline({ side = 'left', className = '' }) {
 function Name({ title, name }) {
   return (
     <span dir="ltr" className="royal-halo max-w-full text-balance font-display font-semibold leading-[1.08] tracking-[0.005em] text-royal-burgundy md:whitespace-nowrap short:whitespace-nowrap">
-      {title && <span className="mr-[0.24em] align-[0.04em] text-[0.6em] font-medium italic tracking-normal text-royal-gold-deep">{title}</span>}
+      {title && <span className="mr-[0.24em] text-[0.8em] font-semibold italic tracking-normal text-royal-burgundy">{title}</span>}
       {name}
     </span>
   );
@@ -90,11 +90,11 @@ function PanelCorners() {
   );
 }
 
-/** Emblem, invocation, subtitle, the two couples' names, and a small panel with where and when. */
+/** Emblem, invocation, the two couples' names, and a small panel with where and when. */
 export default function HeroTitle({ wedding, style, animate = true }) {
   const { t } = useLanguage();
   const { opened } = useIntro();
-  const { invocation, subtitle, couples, startLine, emblem } = wedding;
+  const { invocation, couples, startLine, emblem } = wedding;
   const [first, second] = couples;
 
   return (
@@ -129,18 +129,6 @@ export default function HeroTitle({ wedding, style, animate = true }) {
             {invocation}
           </motion.p>
         )}
-
-        {/* "A Double Royal Union": gold-leaf capitals between fine gold rules */}
-        <motion.div variants={rise} className="mt-[1.3svh] flex w-full max-w-full items-center justify-center gap-[0.9em] text-[clamp(0.78rem,min(3.55vw,2.3svh),1.4rem)] rtl:text-[clamp(1.1rem,2.6svh,1.4rem)]">
-          <Hairline side="left" className="w-[clamp(1.2rem,6vw,5.5rem)] shrink-0" />
-          {/* The light sits on a wrapper: on the gold-leaf line itself it would be drawn over the gold */}
-          <span className="royal-backlight">
-            <p className="royal-foil royal-foil-gleam whitespace-nowrap font-caps font-semibold uppercase leading-none tracking-[0.3em] [margin-inline-end:-0.3em] rtl:font-display rtl:normal-case rtl:tracking-normal rtl:[margin-inline-end:0]">
-              {subtitle}
-            </p>
-          </span>
-          <Hairline side="right" className="w-[clamp(1.2rem,6vw,5.5rem)] shrink-0" />
-        </motion.div>
 
         {/* The two couples, of equal weight: stacked on phones, side by side from tablets up (and on
             phones held sideways), each name kept to one line there */}
